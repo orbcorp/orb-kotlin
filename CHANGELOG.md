@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.64.0](https://github.com/orbcorp/orb-kotlin/compare/v1.63.0...v1.64.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([661ad0e](https://github.com/orbcorp/orb-kotlin/commit/661ad0ec3f7ef3d9d3f67989d7c57fd8ecb08982))
+
 ## [1.63.0](https://github.com/orbcorp/orb-kotlin/compare/v1.62.0...v1.63.0) (2026-11-26)
 
 
