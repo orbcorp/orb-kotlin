@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.65.0](https://github.com/orbcorp/orb-kotlin/compare/v1.64.0...v1.65.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([17fe0ac](https://github.com/orbcorp/orb-kotlin/commit/17fe0ac7863d6850f37703a647d87053a04dbab4))
+* **api:** api update ([17fe0ac](https://github.com/orbcorp/orb-kotlin/commit/17fe0ac7863d6850f37703a647d87053a04dbab4))
+
 ## [1.64.0](https://github.com/orbcorp/orb-kotlin/compare/v1.63.0...v1.64.0) (2026-12-04)
 
 
