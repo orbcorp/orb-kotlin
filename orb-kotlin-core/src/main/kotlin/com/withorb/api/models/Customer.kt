@@ -60,6 +60,7 @@ private constructor(
     private val portalUrl: JsonField<String>,
     private val shippingAddress: JsonField<Address>,
     private val taxId: JsonField<CustomerTaxId>,
+    private val taxIds: JsonField<List<CustomerTaxId>>,
     private val timezone: JsonField<String>,
     private val accountingSyncConfiguration: JsonField<AccountingSyncConfiguration>,
     private val automaticTaxEnabled: JsonField<Boolean>,
@@ -116,6 +117,9 @@ private constructor(
         @ExcludeMissing
         shippingAddress: JsonField<Address> = JsonMissing.of(),
         @JsonProperty("tax_id") @ExcludeMissing taxId: JsonField<CustomerTaxId> = JsonMissing.of(),
+        @JsonProperty("tax_ids")
+        @ExcludeMissing
+        taxIds: JsonField<List<CustomerTaxId>> = JsonMissing.of(),
         @JsonProperty("timezone") @ExcludeMissing timezone: JsonField<String> = JsonMissing.of(),
         @JsonProperty("accounting_sync_configuration")
         @ExcludeMissing
@@ -156,6 +160,7 @@ private constructor(
         portalUrl,
         shippingAddress,
         taxId,
+        taxIds,
         timezone,
         accountingSyncConfiguration,
         automaticTaxEnabled,
@@ -469,6 +474,14 @@ private constructor(
     fun taxId(): CustomerTaxId? = taxId.getNullable("tax_id")
 
     /**
+     * Every tax ID the customer holds. `tax_id` is the first of these by code.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
+     *   missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun taxIds(): List<CustomerTaxId> = taxIds.getRequired("tax_ids")
+
+    /**
      * A timezone identifier from the IANA timezone database, such as "America/Los_Angeles". This
      * "defaults to your account's timezone if not set. This cannot be changed after customer
      * creation.
@@ -699,6 +712,13 @@ private constructor(
     @JsonProperty("tax_id") @ExcludeMissing fun _taxId(): JsonField<CustomerTaxId> = taxId
 
     /**
+     * Returns the raw JSON value of [taxIds].
+     *
+     * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("tax_ids") @ExcludeMissing fun _taxIds(): JsonField<List<CustomerTaxId>> = taxIds
+
+    /**
      * Returns the raw JSON value of [timezone].
      *
      * Unlike [timezone], this method doesn't throw if the JSON field has an unexpected type.
@@ -804,6 +824,7 @@ private constructor(
          * .portalUrl()
          * .shippingAddress()
          * .taxId()
+         * .taxIds()
          * .timezone()
          * ```
          */
@@ -833,6 +854,7 @@ private constructor(
         private var portalUrl: JsonField<String>? = null
         private var shippingAddress: JsonField<Address>? = null
         private var taxId: JsonField<CustomerTaxId>? = null
+        private var taxIds: JsonField<MutableList<CustomerTaxId>>? = null
         private var timezone: JsonField<String>? = null
         private var accountingSyncConfiguration: JsonField<AccountingSyncConfiguration> =
             JsonMissing.of()
@@ -864,6 +886,7 @@ private constructor(
             portalUrl = customer.portalUrl
             shippingAddress = customer.shippingAddress
             taxId = customer.taxId
+            taxIds = customer.taxIds.map { it.toMutableList() }
             timezone = customer.timezone
             accountingSyncConfiguration = customer.accountingSyncConfiguration
             automaticTaxEnabled = customer.automaticTaxEnabled
@@ -1329,6 +1352,32 @@ private constructor(
          */
         fun taxId(taxId: JsonField<CustomerTaxId>) = apply { this.taxId = taxId }
 
+        /** Every tax ID the customer holds. `tax_id` is the first of these by code. */
+        fun taxIds(taxIds: List<CustomerTaxId>) = taxIds(JsonField.of(taxIds))
+
+        /**
+         * Sets [Builder.taxIds] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>` value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply {
+            this.taxIds = taxIds.map { it.toMutableList() }
+        }
+
+        /**
+         * Adds a single [CustomerTaxId] to [taxIds].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addTaxId(taxId: CustomerTaxId) = apply {
+            taxIds =
+                (taxIds ?: JsonField.of(mutableListOf())).also {
+                    checkKnown("taxIds", it).add(taxId)
+                }
+        }
+
         /**
          * A timezone identifier from the IANA timezone database, such as "America/Los_Angeles".
          * This "defaults to your account's timezone if not set. This cannot be changed after
@@ -1499,6 +1548,7 @@ private constructor(
          * .portalUrl()
          * .shippingAddress()
          * .taxId()
+         * .taxIds()
          * .timezone()
          * ```
          *
@@ -1526,6 +1576,7 @@ private constructor(
                 checkRequired("portalUrl", portalUrl),
                 checkRequired("shippingAddress", shippingAddress),
                 checkRequired("taxId", taxId),
+                checkRequired("taxIds", taxIds).map { it.toImmutable() },
                 checkRequired("timezone", timezone),
                 accountingSyncConfiguration,
                 automaticTaxEnabled,
@@ -1572,6 +1623,7 @@ private constructor(
         portalUrl()
         shippingAddress()?.validate()
         taxId()?.validate()
+        taxIds().forEach { it.validate() }
         timezone()
         accountingSyncConfiguration()?.validate()
         automaticTaxEnabled()
@@ -1616,6 +1668,7 @@ private constructor(
             (if (portalUrl.asKnown() == null) 0 else 1) +
             (shippingAddress.asKnown()?.validity() ?: 0) +
             (taxId.asKnown()?.validity() ?: 0) +
+            (taxIds.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (timezone.asKnown() == null) 0 else 1) +
             (accountingSyncConfiguration.asKnown()?.validity() ?: 0) +
             (if (automaticTaxEnabled.asKnown() == null) 0 else 1) +
@@ -4155,6 +4208,7 @@ private constructor(
             portalUrl == other.portalUrl &&
             shippingAddress == other.shippingAddress &&
             taxId == other.taxId &&
+            taxIds == other.taxIds &&
             timezone == other.timezone &&
             accountingSyncConfiguration == other.accountingSyncConfiguration &&
             automaticTaxEnabled == other.automaticTaxEnabled &&
@@ -4187,6 +4241,7 @@ private constructor(
             portalUrl,
             shippingAddress,
             taxId,
+            taxIds,
             timezone,
             accountingSyncConfiguration,
             automaticTaxEnabled,
@@ -4201,5 +4256,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Customer{id=$id, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, balance=$balance, billingAddress=$billingAddress, createdAt=$createdAt, currency=$currency, email=$email, emailDelivery=$emailDelivery, exemptFromAutomatedTax=$exemptFromAutomatedTax, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, name=$name, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, portalUrl=$portalUrl, shippingAddress=$shippingAddress, taxId=$taxId, timezone=$timezone, accountingSyncConfiguration=$accountingSyncConfiguration, automaticTaxEnabled=$automaticTaxEnabled, billingEntityId=$billingEntityId, defaultPaymentMethod=$defaultPaymentMethod, paymentConfiguration=$paymentConfiguration, reportingConfiguration=$reportingConfiguration, additionalProperties=$additionalProperties}"
+        "Customer{id=$id, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, balance=$balance, billingAddress=$billingAddress, createdAt=$createdAt, currency=$currency, email=$email, emailDelivery=$emailDelivery, exemptFromAutomatedTax=$exemptFromAutomatedTax, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, name=$name, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, portalUrl=$portalUrl, shippingAddress=$shippingAddress, taxId=$taxId, taxIds=$taxIds, timezone=$timezone, accountingSyncConfiguration=$accountingSyncConfiguration, automaticTaxEnabled=$automaticTaxEnabled, billingEntityId=$billingEntityId, defaultPaymentMethod=$defaultPaymentMethod, paymentConfiguration=$paymentConfiguration, reportingConfiguration=$reportingConfiguration, additionalProperties=$additionalProperties}"
 }

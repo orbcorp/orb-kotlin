@@ -376,6 +376,15 @@ private constructor(
     fun taxId(): CustomerTaxId? = body.taxId()
 
     /**
+     * Every tax ID for a customer that holds more than one, for example a federal and a provincial
+     * registration. Replaces all of the customer's tax IDs when sent; can't be sent with `tax_id`.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun taxIds(): List<CustomerTaxId>? = body.taxIds()
+
+    /**
      * Returns the raw JSON value of [accountingSyncConfiguration].
      *
      * Unlike [accountingSyncConfiguration], this method doesn't throw if the JSON field has an
@@ -531,6 +540,13 @@ private constructor(
      * Unlike [taxId], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _taxId(): JsonField<CustomerTaxId> = body._taxId()
+
+    /**
+     * Returns the raw JSON value of [taxIds].
+     *
+     * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _taxIds(): JsonField<List<CustomerTaxId>> = body._taxIds()
 
     fun _additionalBodyProperties(): Map<String, JsonValue> = body._additionalProperties()
 
@@ -1208,6 +1224,29 @@ private constructor(
          */
         fun taxId(taxId: JsonField<CustomerTaxId>) = apply { body.taxId(taxId) }
 
+        /**
+         * Every tax ID for a customer that holds more than one, for example a federal and a
+         * provincial registration. Replaces all of the customer's tax IDs when sent; can't be sent
+         * with `tax_id`.
+         */
+        fun taxIds(taxIds: List<CustomerTaxId>?) = apply { body.taxIds(taxIds) }
+
+        /**
+         * Sets [Builder.taxIds] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>` value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply { body.taxIds(taxIds) }
+
+        /**
+         * Adds a single [CustomerTaxId] to [taxIds].
+         *
+         * @throws IllegalStateException if the field was previously set to a non-list.
+         */
+        fun addTaxId(taxId: CustomerTaxId) = apply { body.addTaxId(taxId) }
+
         fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
             body.additionalProperties(additionalBodyProperties)
         }
@@ -1375,6 +1414,7 @@ private constructor(
         private val shippingAddress: JsonField<AddressInput>,
         private val taxConfiguration: JsonField<TaxConfiguration>,
         private val taxId: JsonField<CustomerTaxId>,
+        private val taxIds: JsonField<List<CustomerTaxId>>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
 
@@ -1440,6 +1480,9 @@ private constructor(
             @JsonProperty("tax_id")
             @ExcludeMissing
             taxId: JsonField<CustomerTaxId> = JsonMissing.of(),
+            @JsonProperty("tax_ids")
+            @ExcludeMissing
+            taxIds: JsonField<List<CustomerTaxId>> = JsonMissing.of(),
         ) : this(
             accountingSyncConfiguration,
             additionalEmails,
@@ -1462,6 +1505,7 @@ private constructor(
             shippingAddress,
             taxConfiguration,
             taxId,
+            taxIds,
             mutableMapOf(),
         )
 
@@ -1797,6 +1841,16 @@ private constructor(
         fun taxId(): CustomerTaxId? = taxId.getNullable("tax_id")
 
         /**
+         * Every tax ID for a customer that holds more than one, for example a federal and a
+         * provincial registration. Replaces all of the customer's tax IDs when sent; can't be sent
+         * with `tax_id`.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun taxIds(): List<CustomerTaxId>? = taxIds.getNullable("tax_ids")
+
+        /**
          * Returns the raw JSON value of [accountingSyncConfiguration].
          *
          * Unlike [accountingSyncConfiguration], this method doesn't throw if the JSON field has an
@@ -1991,6 +2045,15 @@ private constructor(
          */
         @JsonProperty("tax_id") @ExcludeMissing fun _taxId(): JsonField<CustomerTaxId> = taxId
 
+        /**
+         * Returns the raw JSON value of [taxIds].
+         *
+         * Unlike [taxIds], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("tax_ids")
+        @ExcludeMissing
+        fun _taxIds(): JsonField<List<CustomerTaxId>> = taxIds
+
         @JsonAnySetter
         private fun putAdditionalProperty(key: String, value: JsonValue) {
             additionalProperties.put(key, value)
@@ -2035,6 +2098,7 @@ private constructor(
             private var shippingAddress: JsonField<AddressInput> = JsonMissing.of()
             private var taxConfiguration: JsonField<TaxConfiguration> = JsonMissing.of()
             private var taxId: JsonField<CustomerTaxId> = JsonMissing.of()
+            private var taxIds: JsonField<MutableList<CustomerTaxId>>? = null
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             internal fun from(body: Body) = apply {
@@ -2059,6 +2123,7 @@ private constructor(
                 shippingAddress = body.shippingAddress
                 taxConfiguration = body.taxConfiguration
                 taxId = body.taxId
+                taxIds = body.taxIds.map { it.toMutableList() }
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
 
@@ -2694,6 +2759,36 @@ private constructor(
              */
             fun taxId(taxId: JsonField<CustomerTaxId>) = apply { this.taxId = taxId }
 
+            /**
+             * Every tax ID for a customer that holds more than one, for example a federal and a
+             * provincial registration. Replaces all of the customer's tax IDs when sent; can't be
+             * sent with `tax_id`.
+             */
+            fun taxIds(taxIds: List<CustomerTaxId>?) = taxIds(JsonField.ofNullable(taxIds))
+
+            /**
+             * Sets [Builder.taxIds] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.taxIds] with a well-typed `List<CustomerTaxId>`
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun taxIds(taxIds: JsonField<List<CustomerTaxId>>) = apply {
+                this.taxIds = taxIds.map { it.toMutableList() }
+            }
+
+            /**
+             * Adds a single [CustomerTaxId] to [taxIds].
+             *
+             * @throws IllegalStateException if the field was previously set to a non-list.
+             */
+            fun addTaxId(taxId: CustomerTaxId) = apply {
+                taxIds =
+                    (taxIds ?: JsonField.of(mutableListOf())).also {
+                        checkKnown("taxIds", it).add(taxId)
+                    }
+            }
+
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
                 putAllAdditionalProperties(additionalProperties)
@@ -2741,6 +2836,7 @@ private constructor(
                     shippingAddress,
                     taxConfiguration,
                     taxId,
+                    (taxIds ?: JsonMissing.of()).map { it.toImmutable() },
                     additionalProperties.toMutableMap(),
                 )
         }
@@ -2782,6 +2878,7 @@ private constructor(
             shippingAddress()?.validate()
             taxConfiguration()?.validate()
             taxId()?.validate()
+            taxIds()?.forEach { it.validate() }
             validated = true
         }
 
@@ -2820,7 +2917,8 @@ private constructor(
                 (reportingConfiguration.asKnown()?.validity() ?: 0) +
                 (shippingAddress.asKnown()?.validity() ?: 0) +
                 (taxConfiguration.asKnown()?.validity() ?: 0) +
-                (taxId.asKnown()?.validity() ?: 0)
+                (taxId.asKnown()?.validity() ?: 0) +
+                (taxIds.asKnown()?.sumOf { it.validity().toInt() } ?: 0)
 
         override fun equals(other: Any?): Boolean {
             if (this === other) {
@@ -2849,6 +2947,7 @@ private constructor(
                 shippingAddress == other.shippingAddress &&
                 taxConfiguration == other.taxConfiguration &&
                 taxId == other.taxId &&
+                taxIds == other.taxIds &&
                 additionalProperties == other.additionalProperties
         }
 
@@ -2875,6 +2974,7 @@ private constructor(
                 shippingAddress,
                 taxConfiguration,
                 taxId,
+                taxIds,
                 additionalProperties,
             )
         }
@@ -2882,7 +2982,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, name=$name, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, additionalProperties=$additionalProperties}"
+            "Body{accountingSyncConfiguration=$accountingSyncConfiguration, additionalEmails=$additionalEmails, autoCollection=$autoCollection, autoIssuance=$autoIssuance, billingAddress=$billingAddress, billingEntityId=$billingEntityId, currency=$currency, defaultPaymentMethodId=$defaultPaymentMethodId, email=$email, emailDelivery=$emailDelivery, externalCustomerId=$externalCustomerId, hierarchy=$hierarchy, metadata=$metadata, name=$name, paymentConfiguration=$paymentConfiguration, paymentProvider=$paymentProvider, paymentProviderId=$paymentProviderId, reportingConfiguration=$reportingConfiguration, shippingAddress=$shippingAddress, taxConfiguration=$taxConfiguration, taxId=$taxId, taxIds=$taxIds, additionalProperties=$additionalProperties}"
     }
 
     /**

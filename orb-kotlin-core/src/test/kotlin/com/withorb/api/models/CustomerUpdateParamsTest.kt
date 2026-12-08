@@ -97,6 +97,13 @@ internal class CustomerUpdateParamsTest {
                     .value("value")
                     .build()
             )
+            .addTaxId(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
             .build()
     }
 
@@ -199,6 +206,13 @@ internal class CustomerUpdateParamsTest {
                         .value("value")
                         .build()
                 )
+                .addTaxId(
+                    CustomerTaxId.builder()
+                        .country(CustomerTaxId.Country.AD)
+                        .type(CustomerTaxId.Type.AD_NRT)
+                        .value("value")
+                        .build()
+                )
                 .build()
 
         val body = params._body()
@@ -294,6 +308,14 @@ internal class CustomerUpdateParamsTest {
             )
         assertThat(body.taxId())
             .isEqualTo(
+                CustomerTaxId.builder()
+                    .country(CustomerTaxId.Country.AD)
+                    .type(CustomerTaxId.Type.AD_NRT)
+                    .value("value")
+                    .build()
+            )
+        assertThat(body.taxIds())
+            .containsExactly(
                 CustomerTaxId.builder()
                     .country(CustomerTaxId.Country.AD)
                     .type(CustomerTaxId.Type.AD_NRT)

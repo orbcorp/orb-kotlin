@@ -2667,6 +2667,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .timezone("timezone")
                         .accountingSyncConfiguration(
                             Customer.AccountingSyncConfiguration.builder()
@@ -2910,6 +2917,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -3074,6 +3088,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -3325,6 +3346,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -3467,6 +3495,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -3724,6 +3759,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -3893,6 +3935,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -4114,6 +4163,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -4249,6 +4305,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -4596,6 +4659,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -4859,6 +4929,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -5205,6 +5282,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -5469,6 +5553,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -5817,6 +5908,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -6083,6 +6181,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .taxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -6420,6 +6525,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -6679,6 +6791,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .timezone("timezone")
                         .accountingSyncConfiguration(
                             Customer.AccountingSyncConfiguration.builder()
@@ -6773,6 +6892,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -6944,6 +7070,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .timezone("timezone")
                             .accountingSyncConfiguration(
                                 Customer.AccountingSyncConfiguration.builder()
@@ -7041,6 +7174,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -7728,6 +7868,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .discount(JsonValue.from(mapOf<String, Any>()))
                         .addDiscount(
                             PercentageDiscount.builder()
@@ -8257,6 +8404,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -8714,6 +8868,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -9245,6 +9406,13 @@ internal class UnwrapWebhookEventTest {
                                     .build()
                             )
                             .customerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
+                            .addCustomerTaxId(
                                 CustomerTaxId.builder()
                                     .country(CustomerTaxId.Country.AD)
                                     .type(CustomerTaxId.Type.AD_NRT)
@@ -10045,6 +10213,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .discount(JsonValue.from(mapOf<String, Any>()))
                         .addDiscount(
                             PercentageDiscount.builder()
@@ -10579,6 +10754,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -11042,6 +11224,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -11578,6 +11767,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -12039,6 +12235,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -12572,6 +12775,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -13031,6 +13241,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -13562,6 +13779,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -14014,6 +14238,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -14837,6 +15068,13 @@ internal class UnwrapWebhookEventTest {
                                     .build()
                             )
                             .customerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
+                            .addCustomerTaxId(
                                 CustomerTaxId.builder()
                                     .country(CustomerTaxId.Country.AD)
                                     .type(CustomerTaxId.Type.AD_NRT)
@@ -15790,6 +16028,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .discount(JsonValue.from(mapOf<String, Any>()))
                         .addDiscount(
                             PercentageDiscount.builder()
@@ -16292,6 +16537,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -16722,6 +16974,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -17232,6 +17491,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -17679,6 +17945,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .dueDate(OffsetDateTime.parse("2022-05-30T07:00:00+00:00"))
                         .eligibleToIssueAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .hostedInvoiceUrl("hosted_invoice_url")
@@ -17918,6 +18191,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .dueDate(OffsetDateTime.parse("2022-05-30T07:00:00+00:00"))
                             .eligibleToIssueAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .hostedInvoiceUrl("hosted_invoice_url")
@@ -18067,6 +18347,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -18581,6 +18868,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -19017,6 +19311,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -19525,6 +19826,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -19955,6 +20263,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -20467,6 +20782,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -20901,6 +21223,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -21414,6 +21743,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -21847,6 +22183,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -22361,6 +22704,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -22796,6 +23146,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -23307,6 +23664,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -23740,6 +24104,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -24251,6 +24622,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -24684,6 +25062,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -25184,6 +25569,13 @@ internal class UnwrapWebhookEventTest {
                                     .build()
                             )
                             .customerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
+                            .addCustomerTaxId(
                                 CustomerTaxId.builder()
                                     .country(CustomerTaxId.Country.AD)
                                     .type(CustomerTaxId.Type.AD_NRT)
@@ -28251,6 +28643,13 @@ internal class UnwrapWebhookEventTest {
                                 .value("value")
                                 .build()
                         )
+                        .addCustomerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
                         .discount(JsonValue.from(mapOf<String, Any>()))
                         .addDiscount(
                             PercentageDiscount.builder()
@@ -28783,6 +29182,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -29241,6 +29647,13 @@ internal class UnwrapWebhookEventTest {
                                 .build()
                         )
                         .customerTaxId(
+                            CustomerTaxId.builder()
+                                .country(CustomerTaxId.Country.AD)
+                                .type(CustomerTaxId.Type.AD_NRT)
+                                .value("value")
+                                .build()
+                        )
+                        .addCustomerTaxId(
                             CustomerTaxId.builder()
                                 .country(CustomerTaxId.Country.AD)
                                 .type(CustomerTaxId.Type.AD_NRT)
@@ -29780,6 +30193,13 @@ internal class UnwrapWebhookEventTest {
                                     .value("value")
                                     .build()
                             )
+                            .addCustomerTaxId(
+                                CustomerTaxId.builder()
+                                    .country(CustomerTaxId.Country.AD)
+                                    .type(CustomerTaxId.Type.AD_NRT)
+                                    .value("value")
+                                    .build()
+                            )
                             .discount(JsonValue.from(mapOf<String, Any>()))
                             .addDiscount(
                                 PercentageDiscount.builder()
@@ -30302,6 +30722,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -31234,6 +31661,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -32106,6 +32540,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -33034,6 +33475,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -34297,6 +34745,13 @@ internal class UnwrapWebhookEventTest {
                                         .value("value")
                                         .build()
                                 )
+                                .addTaxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
                                 .timezone("timezone")
                                 .accountingSyncConfiguration(
                                     Customer.AccountingSyncConfiguration.builder()
@@ -35202,6 +35657,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -36052,6 +36514,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -36957,6 +37426,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -37926,6 +38402,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -38945,6 +39428,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -39788,6 +40278,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -40686,6 +41183,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -41548,6 +42052,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -42466,6 +42977,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -43309,6 +43827,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -44207,6 +44732,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -45057,6 +45589,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -45965,6 +46504,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -48134,6 +48680,13 @@ internal class UnwrapWebhookEventTest {
                                         .value("value")
                                         .build()
                                 )
+                                .addTaxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
                                 .timezone("timezone")
                                 .accountingSyncConfiguration(
                                     Customer.AccountingSyncConfiguration.builder()
@@ -49037,6 +49590,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -49887,6 +50447,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -50790,6 +51357,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -51641,6 +52215,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -52554,6 +53135,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -53406,6 +53994,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -54309,6 +54904,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -55278,6 +55880,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -56297,6 +56906,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -57140,6 +57756,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -58038,6 +58661,13 @@ internal class UnwrapWebhookEventTest {
                                             .value("value")
                                             .build()
                                     )
+                                    .addTaxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
                                     .timezone("timezone")
                                     .accountingSyncConfiguration(
                                         Customer.AccountingSyncConfiguration.builder()
@@ -58881,6 +59511,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -59773,6 +60410,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
@@ -60740,6 +61384,13 @@ internal class UnwrapWebhookEventTest {
                                         .build()
                                 )
                                 .taxId(
+                                    CustomerTaxId.builder()
+                                        .country(CustomerTaxId.Country.AD)
+                                        .type(CustomerTaxId.Type.AD_NRT)
+                                        .value("value")
+                                        .build()
+                                )
+                                .addTaxId(
                                     CustomerTaxId.builder()
                                         .country(CustomerTaxId.Country.AD)
                                         .type(CustomerTaxId.Type.AD_NRT)
@@ -61754,6 +62405,13 @@ internal class UnwrapWebhookEventTest {
                                             .build()
                                     )
                                     .taxId(
+                                        CustomerTaxId.builder()
+                                            .country(CustomerTaxId.Country.AD)
+                                            .type(CustomerTaxId.Type.AD_NRT)
+                                            .value("value")
+                                            .build()
+                                    )
+                                    .addTaxId(
                                         CustomerTaxId.builder()
                                             .country(CustomerTaxId.Country.AD)
                                             .type(CustomerTaxId.Type.AD_NRT)
