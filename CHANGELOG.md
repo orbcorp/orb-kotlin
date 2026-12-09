@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.66.0](https://github.com/orbcorp/orb-kotlin/compare/v1.65.0...v1.66.0) (2026-12-09)
+
+
+### Features
+
+* **api:** api update ([6bbe1fd](https://github.com/orbcorp/orb-kotlin/commit/6bbe1fd841ee7fa152aef6b5fcf20d7927909178))
+* **api:** api update ([6bbe1fd](https://github.com/orbcorp/orb-kotlin/commit/6bbe1fd841ee7fa152aef6b5fcf20d7927909178))
+
 ## [1.65.0](https://github.com/orbcorp/orb-kotlin/compare/v1.64.0...v1.65.0) (2026-12-06)
 
 
