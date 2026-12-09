@@ -31,6 +31,7 @@ private constructor(
     private val filters: JsonField<List<Filter>>,
     private val isInvoiceLevel: JsonField<Boolean>,
     private val priceType: JsonField<PriceType>,
+    private val prorated: JsonField<Boolean>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -62,6 +63,7 @@ private constructor(
         @JsonProperty("price_type")
         @ExcludeMissing
         priceType: JsonField<PriceType> = JsonMissing.of(),
+        @JsonProperty("prorated") @ExcludeMissing prorated: JsonField<Boolean> = JsonMissing.of(),
     ) : this(
         adjustmentType,
         itemId,
@@ -73,6 +75,7 @@ private constructor(
         filters,
         isInvoiceLevel,
         priceType,
+        prorated,
         mutableMapOf(),
     )
 
@@ -152,6 +155,15 @@ private constructor(
      *   responded with an unexpected value).
      */
     fun priceType(): PriceType? = priceType.getNullable("price_type")
+
+    /**
+     * If true, the minimum amount is prorated for partial billing periods. If false, the full
+     * minimum amount is enforced in every billing period it applies to. Defaults to true.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun prorated(): Boolean? = prorated.getNullable("prorated")
 
     /**
      * Returns the raw JSON value of [adjustmentType].
@@ -237,6 +249,13 @@ private constructor(
      */
     @JsonProperty("price_type") @ExcludeMissing fun _priceType(): JsonField<PriceType> = priceType
 
+    /**
+     * Returns the raw JSON value of [prorated].
+     *
+     * Unlike [prorated], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("prorated") @ExcludeMissing fun _prorated(): JsonField<Boolean> = prorated
+
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
         additionalProperties.put(key, value)
@@ -277,6 +296,7 @@ private constructor(
         private var filters: JsonField<MutableList<Filter>>? = null
         private var isInvoiceLevel: JsonField<Boolean> = JsonMissing.of()
         private var priceType: JsonField<PriceType> = JsonMissing.of()
+        private var prorated: JsonField<Boolean> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         internal fun from(newMinimum: NewMinimum) = apply {
@@ -290,6 +310,7 @@ private constructor(
             filters = newMinimum.filters.map { it.toMutableList() }
             isInvoiceLevel = newMinimum.isInvoiceLevel
             priceType = newMinimum.priceType
+            prorated = newMinimum.prorated
             additionalProperties = newMinimum.additionalProperties.toMutableMap()
         }
 
@@ -466,6 +487,21 @@ private constructor(
          */
         fun priceType(priceType: JsonField<PriceType>) = apply { this.priceType = priceType }
 
+        /**
+         * If true, the minimum amount is prorated for partial billing periods. If false, the full
+         * minimum amount is enforced in every billing period it applies to. Defaults to true.
+         */
+        fun prorated(prorated: Boolean) = prorated(JsonField.of(prorated))
+
+        /**
+         * Sets [Builder.prorated] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.prorated] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun prorated(prorated: JsonField<Boolean>) = apply { this.prorated = prorated }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -511,6 +547,7 @@ private constructor(
                 (filters ?: JsonMissing.of()).map { it.toImmutable() },
                 isInvoiceLevel,
                 priceType,
+                prorated,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -540,6 +577,7 @@ private constructor(
         filters()?.forEach { it.validate() }
         isInvoiceLevel()
         priceType()?.validate()
+        prorated()
         validated = true
     }
 
@@ -566,7 +604,8 @@ private constructor(
             (if (currency.asKnown() == null) 0 else 1) +
             (filters.asKnown()?.sumOf { it.validity().toInt() } ?: 0) +
             (if (isInvoiceLevel.asKnown() == null) 0 else 1) +
-            (priceType.asKnown()?.validity() ?: 0)
+            (priceType.asKnown()?.validity() ?: 0) +
+            (if (prorated.asKnown() == null) 0 else 1)
 
     class AdjustmentType @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {
@@ -1554,6 +1593,7 @@ private constructor(
             filters == other.filters &&
             isInvoiceLevel == other.isInvoiceLevel &&
             priceType == other.priceType &&
+            prorated == other.prorated &&
             additionalProperties == other.additionalProperties
     }
 
@@ -1569,6 +1609,7 @@ private constructor(
             filters,
             isInvoiceLevel,
             priceType,
+            prorated,
             additionalProperties,
         )
     }
@@ -1576,5 +1617,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "NewMinimum{adjustmentType=$adjustmentType, itemId=$itemId, minimumAmount=$minimumAmount, appliesToAll=$appliesToAll, appliesToItemIds=$appliesToItemIds, appliesToPriceIds=$appliesToPriceIds, currency=$currency, filters=$filters, isInvoiceLevel=$isInvoiceLevel, priceType=$priceType, additionalProperties=$additionalProperties}"
+        "NewMinimum{adjustmentType=$adjustmentType, itemId=$itemId, minimumAmount=$minimumAmount, appliesToAll=$appliesToAll, appliesToItemIds=$appliesToItemIds, appliesToPriceIds=$appliesToPriceIds, currency=$currency, filters=$filters, isInvoiceLevel=$isInvoiceLevel, priceType=$priceType, prorated=$prorated, additionalProperties=$additionalProperties}"
 }

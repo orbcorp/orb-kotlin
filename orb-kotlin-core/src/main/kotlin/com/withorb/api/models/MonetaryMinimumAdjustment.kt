@@ -31,6 +31,7 @@ private constructor(
     private val minimumAmount: JsonField<String>,
     private val reason: JsonField<String>,
     private val replacesAdjustmentId: JsonField<String>,
+    private val prorated: JsonField<Boolean>,
     private val additionalProperties: MutableMap<String, JsonValue>,
 ) {
 
@@ -58,6 +59,7 @@ private constructor(
         @JsonProperty("replaces_adjustment_id")
         @ExcludeMissing
         replacesAdjustmentId: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("prorated") @ExcludeMissing prorated: JsonField<Boolean> = JsonMissing.of(),
     ) : this(
         id,
         adjustmentType,
@@ -69,6 +71,7 @@ private constructor(
         minimumAmount,
         reason,
         replacesAdjustmentId,
+        prorated,
         mutableMapOf(),
     )
 
@@ -153,6 +156,15 @@ private constructor(
     fun replacesAdjustmentId(): String? = replacesAdjustmentId.getNullable("replaces_adjustment_id")
 
     /**
+     * If true, the minimum amount is prorated for partial billing periods. If false, the full
+     * minimum amount is enforced in every billing period it applies to.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun prorated(): Boolean? = prorated.getNullable("prorated")
+
+    /**
      * Returns the raw JSON value of [id].
      *
      * Unlike [id], this method doesn't throw if the JSON field has an unexpected type.
@@ -235,6 +247,13 @@ private constructor(
     @ExcludeMissing
     fun _replacesAdjustmentId(): JsonField<String> = replacesAdjustmentId
 
+    /**
+     * Returns the raw JSON value of [prorated].
+     *
+     * Unlike [prorated], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("prorated") @ExcludeMissing fun _prorated(): JsonField<Boolean> = prorated
+
     @JsonAnySetter
     private fun putAdditionalProperty(key: String, value: JsonValue) {
         additionalProperties.put(key, value)
@@ -282,6 +301,7 @@ private constructor(
         private var minimumAmount: JsonField<String>? = null
         private var reason: JsonField<String>? = null
         private var replacesAdjustmentId: JsonField<String>? = null
+        private var prorated: JsonField<Boolean> = JsonMissing.of()
         private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
         internal fun from(monetaryMinimumAdjustment: MonetaryMinimumAdjustment) = apply {
@@ -296,6 +316,7 @@ private constructor(
             minimumAmount = monetaryMinimumAdjustment.minimumAmount
             reason = monetaryMinimumAdjustment.reason
             replacesAdjustmentId = monetaryMinimumAdjustment.replacesAdjustmentId
+            prorated = monetaryMinimumAdjustment.prorated
             additionalProperties = monetaryMinimumAdjustment.additionalProperties.toMutableMap()
         }
 
@@ -464,6 +485,21 @@ private constructor(
             this.replacesAdjustmentId = replacesAdjustmentId
         }
 
+        /**
+         * If true, the minimum amount is prorated for partial billing periods. If false, the full
+         * minimum amount is enforced in every billing period it applies to.
+         */
+        fun prorated(prorated: Boolean) = prorated(JsonField.of(prorated))
+
+        /**
+         * Sets [Builder.prorated] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.prorated] with a well-typed [Boolean] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun prorated(prorated: JsonField<Boolean>) = apply { this.prorated = prorated }
+
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
             putAllAdditionalProperties(additionalProperties)
@@ -516,6 +552,7 @@ private constructor(
                 checkRequired("minimumAmount", minimumAmount),
                 checkRequired("reason", reason),
                 checkRequired("replacesAdjustmentId", replacesAdjustmentId),
+                prorated,
                 additionalProperties.toMutableMap(),
             )
     }
@@ -545,6 +582,7 @@ private constructor(
         minimumAmount()
         reason()
         replacesAdjustmentId()
+        prorated()
         validated = true
     }
 
@@ -571,7 +609,8 @@ private constructor(
             (if (itemId.asKnown() == null) 0 else 1) +
             (if (minimumAmount.asKnown() == null) 0 else 1) +
             (if (reason.asKnown() == null) 0 else 1) +
-            (if (replacesAdjustmentId.asKnown() == null) 0 else 1)
+            (if (replacesAdjustmentId.asKnown() == null) 0 else 1) +
+            (if (prorated.asKnown() == null) 0 else 1)
 
     class AdjustmentType @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {
@@ -1277,6 +1316,7 @@ private constructor(
             minimumAmount == other.minimumAmount &&
             reason == other.reason &&
             replacesAdjustmentId == other.replacesAdjustmentId &&
+            prorated == other.prorated &&
             additionalProperties == other.additionalProperties
     }
 
@@ -1292,6 +1332,7 @@ private constructor(
             minimumAmount,
             reason,
             replacesAdjustmentId,
+            prorated,
             additionalProperties,
         )
     }
@@ -1299,5 +1340,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "MonetaryMinimumAdjustment{id=$id, adjustmentType=$adjustmentType, amount=$amount, appliesToPriceIds=$appliesToPriceIds, filters=$filters, isInvoiceLevel=$isInvoiceLevel, itemId=$itemId, minimumAmount=$minimumAmount, reason=$reason, replacesAdjustmentId=$replacesAdjustmentId, additionalProperties=$additionalProperties}"
+        "MonetaryMinimumAdjustment{id=$id, adjustmentType=$adjustmentType, amount=$amount, appliesToPriceIds=$appliesToPriceIds, filters=$filters, isInvoiceLevel=$isInvoiceLevel, itemId=$itemId, minimumAmount=$minimumAmount, reason=$reason, replacesAdjustmentId=$replacesAdjustmentId, prorated=$prorated, additionalProperties=$additionalProperties}"
 }

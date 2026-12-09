@@ -29,6 +29,7 @@ internal class PlanPhaseMinimumAdjustmentTest {
                 .planPhaseOrder(0L)
                 .reason("reason")
                 .replacesAdjustmentId("replaces_adjustment_id")
+                .prorated(true)
                 .build()
 
         assertThat(planPhaseMinimumAdjustment.id()).isEqualTo("id")
@@ -50,6 +51,7 @@ internal class PlanPhaseMinimumAdjustmentTest {
         assertThat(planPhaseMinimumAdjustment.reason()).isEqualTo("reason")
         assertThat(planPhaseMinimumAdjustment.replacesAdjustmentId())
             .isEqualTo("replaces_adjustment_id")
+        assertThat(planPhaseMinimumAdjustment.prorated()).isEqualTo(true)
     }
 
     @Test
@@ -73,6 +75,7 @@ internal class PlanPhaseMinimumAdjustmentTest {
                 .planPhaseOrder(0L)
                 .reason("reason")
                 .replacesAdjustmentId("replaces_adjustment_id")
+                .prorated(true)
                 .build()
 
         val roundtrippedPlanPhaseMinimumAdjustment =
