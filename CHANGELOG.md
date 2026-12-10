@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.67.0](https://github.com/orbcorp/orb-kotlin/compare/v1.66.0...v1.67.0) (2026-12-10)
+
+
+### Features
+
+* **api:** Add prorated option to minimum adjustments ([485145e](https://github.com/orbcorp/orb-kotlin/commit/485145e9d6b35427ac1aedfe18de8c9ff0c5a3e5))
+
 ## [1.66.0](https://github.com/orbcorp/orb-kotlin/compare/v1.65.0...v1.66.0) (2026-12-09)
 
 
