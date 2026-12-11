@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.68.0](https://github.com/orbcorp/orb-kotlin/compare/v1.67.0...v1.68.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([6b62602](https://github.com/orbcorp/orb-kotlin/commit/6b626020f5ac4441916961573004835f396f50eb))
+
 ## [1.67.0](https://github.com/orbcorp/orb-kotlin/compare/v1.66.0...v1.67.0) (2026-12-10)
 
 
