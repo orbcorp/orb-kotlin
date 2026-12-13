@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.69.0](https://github.com/orbcorp/orb-kotlin/compare/v1.68.0...v1.69.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([aed7176](https://github.com/orbcorp/orb-kotlin/commit/aed7176146c32c1117163fc672d561370079c6cc))
+
 ## [1.68.0](https://github.com/orbcorp/orb-kotlin/compare/v1.67.0...v1.68.0) (2026-12-11)
 
 
