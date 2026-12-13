@@ -19,7 +19,12 @@ import java.time.OffsetDateTime
 import java.util.Collections
 import java.util.Objects
 
-/** Issued when an invoice transitions to the "issued" state. */
+/**
+ * Issued when an invoice transitions to the "issued" state.
+ *
+ * By default, Orb doesn't send this event for an invoice with no line items, such as an invoice
+ * whose only usage prices had no usage in the period.
+ */
 class InvoiceIssuedStandardWebhookEvent
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
 private constructor(
