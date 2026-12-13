@@ -8,9 +8,11 @@ import com.withorb.api.core.http.QueryParams
 import java.util.Objects
 
 /**
- * This endpoint returns a list of a customer's active top-ups; a top-up that has been deactivated
- * is not included. While a top-up is active, the customer's balance is increased by the top-up
- * amount whenever it falls to the top-up's threshold.
+ * This endpoint returns a list of a customer's active top-ups. While a top-up is active, the
+ * customer's balance is increased by the top-up amount whenever it falls to the top-up's threshold.
+ *
+ * Top-ups that were deactivated or replaced by a newer top-up are only included when
+ * `include_inactive` is true. Results are ordered by creation time, newest first.
  *
  * The response also includes pagination_metadata, which lets the caller retrieve the next page of
  * results if they exist.
@@ -19,6 +21,7 @@ class CustomerCreditTopUpListByExternalIdParams
 private constructor(
     private val externalCustomerId: String?,
     private val cursor: String?,
+    private val includeInactive: Boolean?,
     private val limit: Long?,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
@@ -31,6 +34,9 @@ private constructor(
      * initial request.
      */
     fun cursor(): String? = cursor
+
+    /** If true, also return top-ups that were deactivated or replaced by a newer top-up. */
+    fun includeInactive(): Boolean? = includeInactive
 
     /** The number of items to fetch. Defaults to 20. */
     fun limit(): Long? = limit
@@ -59,6 +65,7 @@ private constructor(
 
         private var externalCustomerId: String? = null
         private var cursor: String? = null
+        private var includeInactive: Boolean? = null
         private var limit: Long? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
         private var additionalQueryParams: QueryParams.Builder = QueryParams.builder()
@@ -68,6 +75,7 @@ private constructor(
         ) = apply {
             externalCustomerId = customerCreditTopUpListByExternalIdParams.externalCustomerId
             cursor = customerCreditTopUpListByExternalIdParams.cursor
+            includeInactive = customerCreditTopUpListByExternalIdParams.includeInactive
             limit = customerCreditTopUpListByExternalIdParams.limit
             additionalHeaders =
                 customerCreditTopUpListByExternalIdParams.additionalHeaders.toBuilder()
@@ -84,6 +92,18 @@ private constructor(
          * initial request.
          */
         fun cursor(cursor: String?) = apply { this.cursor = cursor }
+
+        /** If true, also return top-ups that were deactivated or replaced by a newer top-up. */
+        fun includeInactive(includeInactive: Boolean?) = apply {
+            this.includeInactive = includeInactive
+        }
+
+        /**
+         * Alias for [Builder.includeInactive].
+         *
+         * This unboxed primitive overload exists for backwards compatibility.
+         */
+        fun includeInactive(includeInactive: Boolean) = includeInactive(includeInactive as Boolean?)
 
         /** The number of items to fetch. Defaults to 20. */
         fun limit(limit: Long?) = apply { this.limit = limit }
@@ -202,6 +222,7 @@ private constructor(
             CustomerCreditTopUpListByExternalIdParams(
                 externalCustomerId,
                 cursor,
+                includeInactive,
                 limit,
                 additionalHeaders.build(),
                 additionalQueryParams.build(),
@@ -220,6 +241,7 @@ private constructor(
         QueryParams.builder()
             .apply {
                 cursor?.let { put("cursor", it) }
+                includeInactive?.let { put("include_inactive", it.toString()) }
                 limit?.let { put("limit", it.toString()) }
                 putAll(additionalQueryParams)
             }
@@ -233,14 +255,22 @@ private constructor(
         return other is CustomerCreditTopUpListByExternalIdParams &&
             externalCustomerId == other.externalCustomerId &&
             cursor == other.cursor &&
+            includeInactive == other.includeInactive &&
             limit == other.limit &&
             additionalHeaders == other.additionalHeaders &&
             additionalQueryParams == other.additionalQueryParams
     }
 
     override fun hashCode(): Int =
-        Objects.hash(externalCustomerId, cursor, limit, additionalHeaders, additionalQueryParams)
+        Objects.hash(
+            externalCustomerId,
+            cursor,
+            includeInactive,
+            limit,
+            additionalHeaders,
+            additionalQueryParams,
+        )
 
     override fun toString() =
-        "CustomerCreditTopUpListByExternalIdParams{externalCustomerId=$externalCustomerId, cursor=$cursor, limit=$limit, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "CustomerCreditTopUpListByExternalIdParams{externalCustomerId=$externalCustomerId, cursor=$cursor, includeInactive=$includeInactive, limit=$limit, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

@@ -13,6 +13,7 @@ import com.withorb.api.core.JsonMissing
 import com.withorb.api.core.JsonValue
 import com.withorb.api.core.checkRequired
 import com.withorb.api.errors.OrbInvalidDataException
+import java.time.OffsetDateTime
 import java.util.Collections
 import java.util.Objects
 
@@ -20,7 +21,9 @@ class CustomerCreditTopUpCreateResponse
 @JsonCreator(mode = JsonCreator.Mode.DISABLED)
 private constructor(
     private val id: JsonField<String>,
+    private val active: JsonField<Boolean>,
     private val amount: JsonField<String>,
+    private val createdAt: JsonField<OffsetDateTime>,
     private val currency: JsonField<String>,
     private val invoiceSettings: JsonField<TopUpInvoiceSettings>,
     private val perUnitCostBasis: JsonField<String>,
@@ -33,7 +36,11 @@ private constructor(
     @JsonCreator
     private constructor(
         @JsonProperty("id") @ExcludeMissing id: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("active") @ExcludeMissing active: JsonField<Boolean> = JsonMissing.of(),
         @JsonProperty("amount") @ExcludeMissing amount: JsonField<String> = JsonMissing.of(),
+        @JsonProperty("created_at")
+        @ExcludeMissing
+        createdAt: JsonField<OffsetDateTime> = JsonMissing.of(),
         @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
         @JsonProperty("invoice_settings")
         @ExcludeMissing
@@ -50,7 +57,9 @@ private constructor(
         expiresAfterUnit: JsonField<ExpiresAfterUnit> = JsonMissing.of(),
     ) : this(
         id,
+        active,
         amount,
+        createdAt,
         currency,
         invoiceSettings,
         perUnitCostBasis,
@@ -67,12 +76,29 @@ private constructor(
     fun id(): String = id.getRequired("id")
 
     /**
+     * Whether the top-up is active. A top-up stops being active when it is deactivated or replaced
+     * by a new top-up in the same currency.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
+     *   missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun active(): Boolean = active.getRequired("active")
+
+    /**
      * The amount to increment when the threshold is reached.
      *
      * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
      *   missing or null (e.g. if the server responded with an unexpected value).
      */
     fun amount(): String = amount.getRequired("amount")
+
+    /**
+     * The creation time of the top-up in Orb.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
+     *   missing or null (e.g. if the server responded with an unexpected value).
+     */
+    fun createdAt(): OffsetDateTime = createdAt.getRequired("created_at")
 
     /**
      * The currency or custom pricing unit to use for this top-up. If this is a real-world currency,
@@ -133,11 +159,27 @@ private constructor(
     @JsonProperty("id") @ExcludeMissing fun _id(): JsonField<String> = id
 
     /**
+     * Returns the raw JSON value of [active].
+     *
+     * Unlike [active], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("active") @ExcludeMissing fun _active(): JsonField<Boolean> = active
+
+    /**
      * Returns the raw JSON value of [amount].
      *
      * Unlike [amount], this method doesn't throw if the JSON field has an unexpected type.
      */
     @JsonProperty("amount") @ExcludeMissing fun _amount(): JsonField<String> = amount
+
+    /**
+     * Returns the raw JSON value of [createdAt].
+     *
+     * Unlike [createdAt], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("created_at")
+    @ExcludeMissing
+    fun _createdAt(): JsonField<OffsetDateTime> = createdAt
 
     /**
      * Returns the raw JSON value of [currency].
@@ -212,7 +254,9 @@ private constructor(
          * The following fields are required:
          * ```kotlin
          * .id()
+         * .active()
          * .amount()
+         * .createdAt()
          * .currency()
          * .invoiceSettings()
          * .perUnitCostBasis()
@@ -226,7 +270,9 @@ private constructor(
     class Builder internal constructor() {
 
         private var id: JsonField<String>? = null
+        private var active: JsonField<Boolean>? = null
         private var amount: JsonField<String>? = null
+        private var createdAt: JsonField<OffsetDateTime>? = null
         private var currency: JsonField<String>? = null
         private var invoiceSettings: JsonField<TopUpInvoiceSettings>? = null
         private var perUnitCostBasis: JsonField<String>? = null
@@ -238,7 +284,9 @@ private constructor(
         internal fun from(customerCreditTopUpCreateResponse: CustomerCreditTopUpCreateResponse) =
             apply {
                 id = customerCreditTopUpCreateResponse.id
+                active = customerCreditTopUpCreateResponse.active
                 amount = customerCreditTopUpCreateResponse.amount
+                createdAt = customerCreditTopUpCreateResponse.createdAt
                 currency = customerCreditTopUpCreateResponse.currency
                 invoiceSettings = customerCreditTopUpCreateResponse.invoiceSettings
                 perUnitCostBasis = customerCreditTopUpCreateResponse.perUnitCostBasis
@@ -259,6 +307,20 @@ private constructor(
          */
         fun id(id: JsonField<String>) = apply { this.id = id }
 
+        /**
+         * Whether the top-up is active. A top-up stops being active when it is deactivated or
+         * replaced by a new top-up in the same currency.
+         */
+        fun active(active: Boolean) = active(JsonField.of(active))
+
+        /**
+         * Sets [Builder.active] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.active] with a well-typed [Boolean] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun active(active: JsonField<Boolean>) = apply { this.active = active }
+
         /** The amount to increment when the threshold is reached. */
         fun amount(amount: String) = amount(JsonField.of(amount))
 
@@ -269,6 +331,18 @@ private constructor(
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
         fun amount(amount: JsonField<String>) = apply { this.amount = amount }
+
+        /** The creation time of the top-up in Orb. */
+        fun createdAt(createdAt: OffsetDateTime) = createdAt(JsonField.of(createdAt))
+
+        /**
+         * Sets [Builder.createdAt] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.createdAt] with a well-typed [OffsetDateTime] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun createdAt(createdAt: JsonField<OffsetDateTime>) = apply { this.createdAt = createdAt }
 
         /**
          * The currency or custom pricing unit to use for this top-up. If this is a real-world
@@ -393,7 +467,9 @@ private constructor(
          * The following fields are required:
          * ```kotlin
          * .id()
+         * .active()
          * .amount()
+         * .createdAt()
          * .currency()
          * .invoiceSettings()
          * .perUnitCostBasis()
@@ -405,7 +481,9 @@ private constructor(
         fun build(): CustomerCreditTopUpCreateResponse =
             CustomerCreditTopUpCreateResponse(
                 checkRequired("id", id),
+                checkRequired("active", active),
                 checkRequired("amount", amount),
+                checkRequired("createdAt", createdAt),
                 checkRequired("currency", currency),
                 checkRequired("invoiceSettings", invoiceSettings),
                 checkRequired("perUnitCostBasis", perUnitCostBasis),
@@ -432,7 +510,9 @@ private constructor(
         }
 
         id()
+        active()
         amount()
+        createdAt()
         currency()
         invoiceSettings().validate()
         perUnitCostBasis()
@@ -457,7 +537,9 @@ private constructor(
      */
     internal fun validity(): Int =
         (if (id.asKnown() == null) 0 else 1) +
+            (if (active.asKnown() == null) 0 else 1) +
             (if (amount.asKnown() == null) 0 else 1) +
+            (if (createdAt.asKnown() == null) 0 else 1) +
             (if (currency.asKnown() == null) 0 else 1) +
             (invoiceSettings.asKnown()?.validity() ?: 0) +
             (if (perUnitCostBasis.asKnown() == null) 0 else 1) +
@@ -610,7 +692,9 @@ private constructor(
 
         return other is CustomerCreditTopUpCreateResponse &&
             id == other.id &&
+            active == other.active &&
             amount == other.amount &&
+            createdAt == other.createdAt &&
             currency == other.currency &&
             invoiceSettings == other.invoiceSettings &&
             perUnitCostBasis == other.perUnitCostBasis &&
@@ -623,7 +707,9 @@ private constructor(
     private val hashCode: Int by lazy {
         Objects.hash(
             id,
+            active,
             amount,
+            createdAt,
             currency,
             invoiceSettings,
             perUnitCostBasis,
@@ -637,5 +723,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "CustomerCreditTopUpCreateResponse{id=$id, amount=$amount, currency=$currency, invoiceSettings=$invoiceSettings, perUnitCostBasis=$perUnitCostBasis, threshold=$threshold, expiresAfter=$expiresAfter, expiresAfterUnit=$expiresAfterUnit, additionalProperties=$additionalProperties}"
+        "CustomerCreditTopUpCreateResponse{id=$id, active=$active, amount=$amount, createdAt=$createdAt, currency=$currency, invoiceSettings=$invoiceSettings, perUnitCostBasis=$perUnitCostBasis, threshold=$threshold, expiresAfter=$expiresAfter, expiresAfterUnit=$expiresAfterUnit, additionalProperties=$additionalProperties}"
 }
