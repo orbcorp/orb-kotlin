@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.70.0](https://github.com/orbcorp/orb-kotlin/compare/v1.69.0...v1.70.0) (2026-12-14)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([5cc974f](https://github.com/orbcorp/orb-kotlin/commit/5cc974f0ddc269bef6690f144556980458ef2dfb))
+* **api:** api update ([5cc974f](https://github.com/orbcorp/orb-kotlin/commit/5cc974f0ddc269bef6690f144556980458ef2dfb))
+* **api:** api update ([5dda0b9](https://github.com/orbcorp/orb-kotlin/commit/5dda0b95c25099f524e41dfc589f7e00095d975f))
+
 ## [1.69.0](https://github.com/orbcorp/orb-kotlin/compare/v1.68.0...v1.69.0) (2026-12-13)
 
 
