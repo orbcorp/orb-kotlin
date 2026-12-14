@@ -345,6 +345,34 @@ internal class CustomerServiceAsyncTest {
     }
 
     @Test
+    suspend fun resetPortalUrl() {
+        val client =
+            OrbOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val customerServiceAsync = client.customers()
+
+        val customer = customerServiceAsync.resetPortalUrl("customer_id")
+
+        customer.validate()
+    }
+
+    @Test
+    suspend fun resetPortalUrlByExternalId() {
+        val client =
+            OrbOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val customerServiceAsync = client.customers()
+
+        val customer = customerServiceAsync.resetPortalUrlByExternalId("external_customer_id")
+
+        customer.validate()
+    }
+
+    @Test
     suspend fun syncPaymentMethodsFromGateway() {
         val client =
             OrbOkHttpClientAsync.builder()

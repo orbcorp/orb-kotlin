@@ -312,6 +312,20 @@ internal class InvoiceServiceAsyncTest {
     }
 
     @Test
+    suspend fun resetHostedInvoiceUrl() {
+        val client =
+            OrbOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .apiKey("My API Key")
+                .build()
+        val invoiceServiceAsync = client.invoices()
+
+        val invoice = invoiceServiceAsync.resetHostedInvoiceUrl("invoice_id")
+
+        invoice.validate()
+    }
+
+    @Test
     suspend fun void() {
         val client =
             OrbOkHttpClientAsync.builder()

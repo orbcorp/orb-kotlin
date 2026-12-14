@@ -18,6 +18,8 @@ import com.withorb.api.models.CustomerFetchByExternalIdParams
 import com.withorb.api.models.CustomerFetchParams
 import com.withorb.api.models.CustomerListPage
 import com.withorb.api.models.CustomerListParams
+import com.withorb.api.models.CustomerResetPortalUrlByExternalIdParams
+import com.withorb.api.models.CustomerResetPortalUrlParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayByExternalCustomerIdParams
 import com.withorb.api.models.CustomerSyncPaymentMethodsFromGatewayParams
 import com.withorb.api.models.CustomerUpdateByExternalIdParams
@@ -320,6 +322,60 @@ interface CustomerService {
         fetchByExternalId(
             externalCustomerId,
             CustomerFetchByExternalIdParams.none(),
+            requestOptions,
+        )
+
+    /**
+     * Resets the customer's permanent portal URL. The existing `portal_url` stops working
+     * immediately and the returned customer has a new `portal_url`. Short-lived URLs created with
+     * [Create portal session](create-customer-portal-session) are not affected.
+     */
+    fun resetPortalUrl(
+        customerId: String,
+        params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Customer = resetPortalUrl(params.toBuilder().customerId(customerId).build(), requestOptions)
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(
+        params: CustomerResetPortalUrlParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Customer
+
+    /** @see resetPortalUrl */
+    fun resetPortalUrl(customerId: String, requestOptions: RequestOptions): Customer =
+        resetPortalUrl(customerId, CustomerResetPortalUrlParams.none(), requestOptions)
+
+    /**
+     * Resets the customer's permanent portal URL. The existing `portal_url` stops working
+     * immediately and the returned customer has a new `portal_url`. Short-lived URLs created with
+     * [Create portal session](create-customer-portal-session) are not affected.
+     */
+    fun resetPortalUrlByExternalId(
+        externalCustomerId: String,
+        params: CustomerResetPortalUrlByExternalIdParams =
+            CustomerResetPortalUrlByExternalIdParams.none(),
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Customer =
+        resetPortalUrlByExternalId(
+            params.toBuilder().externalCustomerId(externalCustomerId).build(),
+            requestOptions,
+        )
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        params: CustomerResetPortalUrlByExternalIdParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): Customer
+
+    /** @see resetPortalUrlByExternalId */
+    fun resetPortalUrlByExternalId(
+        externalCustomerId: String,
+        requestOptions: RequestOptions,
+    ): Customer =
+        resetPortalUrlByExternalId(
+            externalCustomerId,
+            CustomerResetPortalUrlByExternalIdParams.none(),
             requestOptions,
         )
 
@@ -684,6 +740,69 @@ interface CustomerService {
             fetchByExternalId(
                 externalCustomerId,
                 CustomerFetchByExternalIdParams.none(),
+                requestOptions,
+            )
+
+        /**
+         * Returns a raw HTTP response for `post /customers/{customer_id}/reset_portal_url`, but is
+         * otherwise the same as [CustomerService.resetPortalUrl].
+         */
+        @MustBeClosed
+        fun resetPortalUrl(
+            customerId: String,
+            params: CustomerResetPortalUrlParams = CustomerResetPortalUrlParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Customer> =
+            resetPortalUrl(params.toBuilder().customerId(customerId).build(), requestOptions)
+
+        /** @see resetPortalUrl */
+        @MustBeClosed
+        fun resetPortalUrl(
+            params: CustomerResetPortalUrlParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Customer>
+
+        /** @see resetPortalUrl */
+        @MustBeClosed
+        fun resetPortalUrl(
+            customerId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Customer> =
+            resetPortalUrl(customerId, CustomerResetPortalUrlParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `post
+         * /customers/external_customer_id/{external_customer_id}/reset_portal_url`, but is
+         * otherwise the same as [CustomerService.resetPortalUrlByExternalId].
+         */
+        @MustBeClosed
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String,
+            params: CustomerResetPortalUrlByExternalIdParams =
+                CustomerResetPortalUrlByExternalIdParams.none(),
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Customer> =
+            resetPortalUrlByExternalId(
+                params.toBuilder().externalCustomerId(externalCustomerId).build(),
+                requestOptions,
+            )
+
+        /** @see resetPortalUrlByExternalId */
+        @MustBeClosed
+        fun resetPortalUrlByExternalId(
+            params: CustomerResetPortalUrlByExternalIdParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<Customer>
+
+        /** @see resetPortalUrlByExternalId */
+        @MustBeClosed
+        fun resetPortalUrlByExternalId(
+            externalCustomerId: String,
+            requestOptions: RequestOptions,
+        ): HttpResponseFor<Customer> =
+            resetPortalUrlByExternalId(
+                externalCustomerId,
+                CustomerResetPortalUrlByExternalIdParams.none(),
                 requestOptions,
             )
 
