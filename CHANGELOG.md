@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.70.1](https://github.com/orbcorp/orb-kotlin/compare/v1.70.0...v1.70.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([0704a2d](https://github.com/orbcorp/orb-kotlin/commit/0704a2d834d52a182c286c429c93cd24985ad926))
+
 ## [1.70.0](https://github.com/orbcorp/orb-kotlin/compare/v1.69.0...v1.70.0) (2026-12-14)
 
 
