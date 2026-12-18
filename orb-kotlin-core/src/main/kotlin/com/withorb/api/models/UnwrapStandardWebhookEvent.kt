@@ -83,7 +83,6 @@ private constructor(
         InvoiceDunningScheduleStepExecutedStandardWebhookEvent? =
         null,
     private val invoiceEdited: InvoiceEditedStandardWebhookEvent? = null,
-    private val invoiceInvoiceDateElapsed: InvoiceInvoiceDateElapsedStandardWebhookEvent? = null,
     private val invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent? = null,
     private val invoiceIssued: InvoiceIssuedStandardWebhookEvent? = null,
     private val invoiceIssuedSummary: InvoiceIssuedSummaryStandardWebhookEvent? = null,
@@ -294,10 +293,6 @@ private constructor(
 
     /** Issued when a draft invoice has been edited. */
     fun invoiceEdited(): InvoiceEditedStandardWebhookEvent? = invoiceEdited
-
-    /** Issued when an invoice's invoice date has elapsed. */
-    fun invoiceInvoiceDateElapsed(): InvoiceInvoiceDateElapsedStandardWebhookEvent? =
-        invoiceInvoiceDateElapsed
 
     /** Issued when an invoice issue attempt fails. */
     fun invoiceIssueFailed(): InvoiceIssueFailedStandardWebhookEvent? = invoiceIssueFailed
@@ -571,8 +566,6 @@ private constructor(
 
     fun isInvoiceEdited(): Boolean = invoiceEdited != null
 
-    fun isInvoiceInvoiceDateElapsed(): Boolean = invoiceInvoiceDateElapsed != null
-
     fun isInvoiceIssueFailed(): Boolean = invoiceIssueFailed != null
 
     fun isInvoiceIssued(): Boolean = invoiceIssued != null
@@ -807,10 +800,6 @@ private constructor(
     /** Issued when a draft invoice has been edited. */
     fun asInvoiceEdited(): InvoiceEditedStandardWebhookEvent =
         invoiceEdited.getOrThrow("invoiceEdited")
-
-    /** Issued when an invoice's invoice date has elapsed. */
-    fun asInvoiceInvoiceDateElapsed(): InvoiceInvoiceDateElapsedStandardWebhookEvent =
-        invoiceInvoiceDateElapsed.getOrThrow("invoiceInvoiceDateElapsed")
 
     /** Issued when an invoice issue attempt fails. */
     fun asInvoiceIssueFailed(): InvoiceIssueFailedStandardWebhookEvent =
@@ -1128,8 +1117,6 @@ private constructor(
             invoiceDunningScheduleStepExecuted != null ->
                 visitor.visitInvoiceDunningScheduleStepExecuted(invoiceDunningScheduleStepExecuted)
             invoiceEdited != null -> visitor.visitInvoiceEdited(invoiceEdited)
-            invoiceInvoiceDateElapsed != null ->
-                visitor.visitInvoiceInvoiceDateElapsed(invoiceInvoiceDateElapsed)
             invoiceIssueFailed != null -> visitor.visitInvoiceIssueFailed(invoiceIssueFailed)
             invoiceIssued != null -> visitor.visitInvoiceIssued(invoiceIssued)
             invoiceIssuedSummary != null -> visitor.visitInvoiceIssuedSummary(invoiceIssuedSummary)
@@ -1440,12 +1427,6 @@ private constructor(
 
                 override fun visitInvoiceEdited(invoiceEdited: InvoiceEditedStandardWebhookEvent) {
                     invoiceEdited.validate()
-                }
-
-                override fun visitInvoiceInvoiceDateElapsed(
-                    invoiceInvoiceDateElapsed: InvoiceInvoiceDateElapsedStandardWebhookEvent
-                ) {
-                    invoiceInvoiceDateElapsed.validate()
                 }
 
                 override fun visitInvoiceIssueFailed(
@@ -1908,10 +1889,6 @@ private constructor(
                 override fun visitInvoiceEdited(invoiceEdited: InvoiceEditedStandardWebhookEvent) =
                     invoiceEdited.validity()
 
-                override fun visitInvoiceInvoiceDateElapsed(
-                    invoiceInvoiceDateElapsed: InvoiceInvoiceDateElapsedStandardWebhookEvent
-                ) = invoiceInvoiceDateElapsed.validity()
-
                 override fun visitInvoiceIssueFailed(
                     invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent
                 ) = invoiceIssueFailed.validity()
@@ -2165,7 +2142,6 @@ private constructor(
             invoiceDunningScheduleReset == other.invoiceDunningScheduleReset &&
             invoiceDunningScheduleStepExecuted == other.invoiceDunningScheduleStepExecuted &&
             invoiceEdited == other.invoiceEdited &&
-            invoiceInvoiceDateElapsed == other.invoiceInvoiceDateElapsed &&
             invoiceIssueFailed == other.invoiceIssueFailed &&
             invoiceIssued == other.invoiceIssued &&
             invoiceIssuedSummary == other.invoiceIssuedSummary &&
@@ -2253,7 +2229,6 @@ private constructor(
             invoiceDunningScheduleReset,
             invoiceDunningScheduleStepExecuted,
             invoiceEdited,
-            invoiceInvoiceDateElapsed,
             invoiceIssueFailed,
             invoiceIssued,
             invoiceIssuedSummary,
@@ -2367,8 +2342,6 @@ private constructor(
             invoiceDunningScheduleStepExecuted != null ->
                 "UnwrapStandardWebhookEvent{invoiceDunningScheduleStepExecuted=$invoiceDunningScheduleStepExecuted}"
             invoiceEdited != null -> "UnwrapStandardWebhookEvent{invoiceEdited=$invoiceEdited}"
-            invoiceInvoiceDateElapsed != null ->
-                "UnwrapStandardWebhookEvent{invoiceInvoiceDateElapsed=$invoiceInvoiceDateElapsed}"
             invoiceIssueFailed != null ->
                 "UnwrapStandardWebhookEvent{invoiceIssueFailed=$invoiceIssueFailed}"
             invoiceIssued != null -> "UnwrapStandardWebhookEvent{invoiceIssued=$invoiceIssued}"
@@ -2662,11 +2635,6 @@ private constructor(
         /** Issued when a draft invoice has been edited. */
         fun ofInvoiceEdited(invoiceEdited: InvoiceEditedStandardWebhookEvent) =
             UnwrapStandardWebhookEvent(invoiceEdited = invoiceEdited)
-
-        /** Issued when an invoice's invoice date has elapsed. */
-        fun ofInvoiceInvoiceDateElapsed(
-            invoiceInvoiceDateElapsed: InvoiceInvoiceDateElapsedStandardWebhookEvent
-        ) = UnwrapStandardWebhookEvent(invoiceInvoiceDateElapsed = invoiceInvoiceDateElapsed)
 
         /** Issued when an invoice issue attempt fails. */
         fun ofInvoiceIssueFailed(invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent) =
@@ -3150,11 +3118,6 @@ private constructor(
 
         /** Issued when a draft invoice has been edited. */
         fun visitInvoiceEdited(invoiceEdited: InvoiceEditedStandardWebhookEvent): T
-
-        /** Issued when an invoice's invoice date has elapsed. */
-        fun visitInvoiceInvoiceDateElapsed(
-            invoiceInvoiceDateElapsed: InvoiceInvoiceDateElapsedStandardWebhookEvent
-        ): T
 
         /** Issued when an invoice issue attempt fails. */
         fun visitInvoiceIssueFailed(invoiceIssueFailed: InvoiceIssueFailedStandardWebhookEvent): T
@@ -3728,16 +3691,6 @@ private constructor(
                             ?.let { UnwrapStandardWebhookEvent(invoiceEdited = it, _json = json) },
                         tryDeserialize(
                                 node,
-                                jacksonTypeRef<InvoiceInvoiceDateElapsedStandardWebhookEvent>(),
-                            )
-                            ?.let {
-                                UnwrapStandardWebhookEvent(
-                                    invoiceInvoiceDateElapsed = it,
-                                    _json = json,
-                                )
-                            },
-                        tryDeserialize(
-                                node,
                                 jacksonTypeRef<InvoiceIssueFailedStandardWebhookEvent>(),
                             )
                             ?.let {
@@ -4264,8 +4217,6 @@ private constructor(
                 value.invoiceDunningScheduleStepExecuted != null ->
                     generator.writeObject(value.invoiceDunningScheduleStepExecuted)
                 value.invoiceEdited != null -> generator.writeObject(value.invoiceEdited)
-                value.invoiceInvoiceDateElapsed != null ->
-                    generator.writeObject(value.invoiceInvoiceDateElapsed)
                 value.invoiceIssueFailed != null -> generator.writeObject(value.invoiceIssueFailed)
                 value.invoiceIssued != null -> generator.writeObject(value.invoiceIssued)
                 value.invoiceIssuedSummary != null ->
