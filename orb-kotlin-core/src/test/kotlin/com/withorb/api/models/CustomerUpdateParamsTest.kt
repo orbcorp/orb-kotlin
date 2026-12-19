@@ -48,6 +48,33 @@ internal class CustomerUpdateParamsTest {
                     .parentCustomerId("parent_customer_id")
                     .build()
             )
+            .invoicingProviderConfiguration(
+                CustomerUpdateParams.InvoicingProviderConfiguration.builder()
+                    .addInvoicingProvider(
+                        CustomerUpdateParams.InvoicingProviderConfiguration.InvoicingProvider
+                            .builder()
+                            .providerType(
+                                CustomerUpdateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .ProviderType
+                                    .STRIPE
+                            )
+                            .addCustomField(
+                                CustomerUpdateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .CustomField
+                                    .builder()
+                                    .name("x")
+                                    .value("x")
+                                    .build()
+                            )
+                            .footer("x")
+                            .addPaymentMethodType("string")
+                            .renderingTemplate("x")
+                            .build()
+                    )
+                    .build()
+            )
             .metadata(
                 CustomerUpdateParams.Metadata.builder()
                     .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -157,6 +184,33 @@ internal class CustomerUpdateParamsTest {
                         .parentCustomerId("parent_customer_id")
                         .build()
                 )
+                .invoicingProviderConfiguration(
+                    CustomerUpdateParams.InvoicingProviderConfiguration.builder()
+                        .addInvoicingProvider(
+                            CustomerUpdateParams.InvoicingProviderConfiguration.InvoicingProvider
+                                .builder()
+                                .providerType(
+                                    CustomerUpdateParams.InvoicingProviderConfiguration
+                                        .InvoicingProvider
+                                        .ProviderType
+                                        .STRIPE
+                                )
+                                .addCustomField(
+                                    CustomerUpdateParams.InvoicingProviderConfiguration
+                                        .InvoicingProvider
+                                        .CustomField
+                                        .builder()
+                                        .name("x")
+                                        .value("x")
+                                        .build()
+                                )
+                                .footer("x")
+                                .addPaymentMethodType("string")
+                                .renderingTemplate("x")
+                                .build()
+                        )
+                        .build()
+                )
                 .metadata(
                     CustomerUpdateParams.Metadata.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -254,6 +308,34 @@ internal class CustomerUpdateParamsTest {
                 CustomerHierarchyConfig.builder()
                     .addChildCustomerId("string")
                     .parentCustomerId("parent_customer_id")
+                    .build()
+            )
+        assertThat(body.invoicingProviderConfiguration())
+            .isEqualTo(
+                CustomerUpdateParams.InvoicingProviderConfiguration.builder()
+                    .addInvoicingProvider(
+                        CustomerUpdateParams.InvoicingProviderConfiguration.InvoicingProvider
+                            .builder()
+                            .providerType(
+                                CustomerUpdateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .ProviderType
+                                    .STRIPE
+                            )
+                            .addCustomField(
+                                CustomerUpdateParams.InvoicingProviderConfiguration
+                                    .InvoicingProvider
+                                    .CustomField
+                                    .builder()
+                                    .name("x")
+                                    .value("x")
+                                    .build()
+                            )
+                            .footer("x")
+                            .addPaymentMethodType("string")
+                            .renderingTemplate("x")
+                            .build()
+                    )
                     .build()
             )
         assertThat(body.metadata())

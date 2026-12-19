@@ -160,6 +160,15 @@ private constructor(
     fun netTerms(): Long? = body.netTerms()
 
     /**
+     * The date tax is calculated as of, when it should differ from the invoice date. Only for
+     * customers whose tax provider accepts a tax date.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun taxDate(): LocalDate? = body.taxDate()
+
+    /**
      * When true, auto-issues the invoice on the invoice date. If the invoice date is today's date
      * or earlier, the invoice will be issued upon creation. When false, the resulting invoice will
      * require manual review to issue. Defaults to false.
@@ -261,6 +270,13 @@ private constructor(
      * Unlike [netTerms], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _netTerms(): JsonField<Long> = body._netTerms()
+
+    /**
+     * Returns the raw JSON value of [taxDate].
+     *
+     * Unlike [taxDate], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _taxDate(): JsonField<LocalDate> = body._taxDate()
 
     /**
      * Returns the raw JSON value of [willAutoIssue].
@@ -616,6 +632,21 @@ private constructor(
         fun netTerms(netTerms: JsonField<Long>) = apply { body.netTerms(netTerms) }
 
         /**
+         * The date tax is calculated as of, when it should differ from the invoice date. Only for
+         * customers whose tax provider accepts a tax date.
+         */
+        fun taxDate(taxDate: LocalDate?) = apply { body.taxDate(taxDate) }
+
+        /**
+         * Sets [Builder.taxDate] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.taxDate] with a well-typed [LocalDate] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun taxDate(taxDate: JsonField<LocalDate>) = apply { body.taxDate(taxDate) }
+
+        /**
          * When true, auto-issues the invoice on the invoice date. If the invoice date is today's
          * date or earlier, the invoice will be issued upon creation. When false, the resulting
          * invoice will require manual review to issue. Defaults to false.
@@ -794,6 +825,7 @@ private constructor(
         private val memo: JsonField<String>,
         private val metadata: JsonField<Metadata>,
         private val netTerms: JsonField<Long>,
+        private val taxDate: JsonField<LocalDate>,
         private val willAutoIssue: JsonField<Boolean>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
@@ -835,6 +867,9 @@ private constructor(
             @ExcludeMissing
             metadata: JsonField<Metadata> = JsonMissing.of(),
             @JsonProperty("net_terms") @ExcludeMissing netTerms: JsonField<Long> = JsonMissing.of(),
+            @JsonProperty("tax_date")
+            @ExcludeMissing
+            taxDate: JsonField<LocalDate> = JsonMissing.of(),
             @JsonProperty("will_auto_issue")
             @ExcludeMissing
             willAutoIssue: JsonField<Boolean> = JsonMissing.of(),
@@ -852,6 +887,7 @@ private constructor(
             memo,
             metadata,
             netTerms,
+            taxDate,
             willAutoIssue,
             mutableMapOf(),
         )
@@ -976,6 +1012,15 @@ private constructor(
         fun netTerms(): Long? = netTerms.getNullable("net_terms")
 
         /**
+         * The date tax is calculated as of, when it should differ from the invoice date. Only for
+         * customers whose tax provider accepts a tax date.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun taxDate(): LocalDate? = taxDate.getNullable("tax_date")
+
+        /**
          * When true, auto-issues the invoice on the invoice date. If the invoice date is today's
          * date or earlier, the invoice will be issued upon creation. When false, the resulting
          * invoice will require manual review to issue. Defaults to false.
@@ -1095,6 +1140,13 @@ private constructor(
         @JsonProperty("net_terms") @ExcludeMissing fun _netTerms(): JsonField<Long> = netTerms
 
         /**
+         * Returns the raw JSON value of [taxDate].
+         *
+         * Unlike [taxDate], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("tax_date") @ExcludeMissing fun _taxDate(): JsonField<LocalDate> = taxDate
+
+        /**
          * Returns the raw JSON value of [willAutoIssue].
          *
          * Unlike [willAutoIssue], this method doesn't throw if the JSON field has an unexpected
@@ -1147,6 +1199,7 @@ private constructor(
             private var memo: JsonField<String> = JsonMissing.of()
             private var metadata: JsonField<Metadata> = JsonMissing.of()
             private var netTerms: JsonField<Long> = JsonMissing.of()
+            private var taxDate: JsonField<LocalDate> = JsonMissing.of()
             private var willAutoIssue: JsonField<Boolean> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -1164,6 +1217,7 @@ private constructor(
                 memo = body.memo
                 metadata = body.metadata
                 netTerms = body.netTerms
+                taxDate = body.taxDate
                 willAutoIssue = body.willAutoIssue
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
@@ -1490,6 +1544,21 @@ private constructor(
             fun netTerms(netTerms: JsonField<Long>) = apply { this.netTerms = netTerms }
 
             /**
+             * The date tax is calculated as of, when it should differ from the invoice date. Only
+             * for customers whose tax provider accepts a tax date.
+             */
+            fun taxDate(taxDate: LocalDate?) = taxDate(JsonField.ofNullable(taxDate))
+
+            /**
+             * Sets [Builder.taxDate] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.taxDate] with a well-typed [LocalDate] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun taxDate(taxDate: JsonField<LocalDate>) = apply { this.taxDate = taxDate }
+
+            /**
              * When true, auto-issues the invoice on the invoice date. If the invoice date is
              * today's date or earlier, the invoice will be issued upon creation. When false, the
              * resulting invoice will require manual review to issue. Defaults to false.
@@ -1555,6 +1624,7 @@ private constructor(
                     memo,
                     metadata,
                     netTerms,
+                    taxDate,
                     willAutoIssue,
                     additionalProperties.toMutableMap(),
                 )
@@ -1589,6 +1659,7 @@ private constructor(
             memo()
             metadata()?.validate()
             netTerms()
+            taxDate()
             willAutoIssue()
             validated = true
         }
@@ -1621,6 +1692,7 @@ private constructor(
                 (if (memo.asKnown() == null) 0 else 1) +
                 (metadata.asKnown()?.validity() ?: 0) +
                 (if (netTerms.asKnown() == null) 0 else 1) +
+                (if (taxDate.asKnown() == null) 0 else 1) +
                 (if (willAutoIssue.asKnown() == null) 0 else 1)
 
         override fun equals(other: Any?): Boolean {
@@ -1642,6 +1714,7 @@ private constructor(
                 memo == other.memo &&
                 metadata == other.metadata &&
                 netTerms == other.netTerms &&
+                taxDate == other.taxDate &&
                 willAutoIssue == other.willAutoIssue &&
                 additionalProperties == other.additionalProperties
         }
@@ -1661,6 +1734,7 @@ private constructor(
                 memo,
                 metadata,
                 netTerms,
+                taxDate,
                 willAutoIssue,
                 additionalProperties,
             )
@@ -1669,7 +1743,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{currency=$currency, invoiceDate=$invoiceDate, lineItems=$lineItems, autoCollection=$autoCollection, billingEntityId=$billingEntityId, customerId=$customerId, discount=$discount, dueDate=$dueDate, externalBillingEntityId=$externalBillingEntityId, externalCustomerId=$externalCustomerId, memo=$memo, metadata=$metadata, netTerms=$netTerms, willAutoIssue=$willAutoIssue, additionalProperties=$additionalProperties}"
+            "Body{currency=$currency, invoiceDate=$invoiceDate, lineItems=$lineItems, autoCollection=$autoCollection, billingEntityId=$billingEntityId, customerId=$customerId, discount=$discount, dueDate=$dueDate, externalBillingEntityId=$externalBillingEntityId, externalCustomerId=$externalCustomerId, memo=$memo, metadata=$metadata, netTerms=$netTerms, taxDate=$taxDate, willAutoIssue=$willAutoIssue, additionalProperties=$additionalProperties}"
     }
 
     class LineItem

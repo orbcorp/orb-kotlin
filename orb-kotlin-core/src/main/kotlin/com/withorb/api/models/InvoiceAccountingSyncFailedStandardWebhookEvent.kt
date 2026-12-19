@@ -15,6 +15,7 @@ import com.withorb.api.core.checkKnown
 import com.withorb.api.core.checkRequired
 import com.withorb.api.core.toImmutable
 import com.withorb.api.errors.OrbInvalidDataException
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.util.Collections
 import java.util.Objects
@@ -1194,6 +1195,7 @@ private constructor(
         private val total: JsonField<String>,
         private val voidedAt: JsonField<OffsetDateTime>,
         private val willAutoIssue: JsonField<Boolean>,
+        private val taxDate: JsonField<LocalDate>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
 
@@ -1306,6 +1308,9 @@ private constructor(
             @JsonProperty("will_auto_issue")
             @ExcludeMissing
             willAutoIssue: JsonField<Boolean> = JsonMissing.of(),
+            @JsonProperty("tax_date")
+            @ExcludeMissing
+            taxDate: JsonField<LocalDate> = JsonMissing.of(),
         ) : this(
             id,
             amountDue,
@@ -1345,6 +1350,7 @@ private constructor(
             total,
             voidedAt,
             willAutoIssue,
+            taxDate,
             mutableMapOf(),
         )
 
@@ -1812,6 +1818,15 @@ private constructor(
         fun willAutoIssue(): Boolean = willAutoIssue.getRequired("will_auto_issue")
 
         /**
+         * The date tax is calculated as of, when it differs from the invoice date. `null` means the
+         * invoice date.
+         *
+         * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+         *   server responded with an unexpected value).
+         */
+        fun taxDate(): LocalDate? = taxDate.getNullable("tax_date")
+
+        /**
          * Returns the raw JSON value of [id].
          *
          * Unlike [id], this method doesn't throw if the JSON field has an unexpected type.
@@ -2160,6 +2175,13 @@ private constructor(
         @ExcludeMissing
         fun _willAutoIssue(): JsonField<Boolean> = willAutoIssue
 
+        /**
+         * Returns the raw JSON value of [taxDate].
+         *
+         * Unlike [taxDate], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("tax_date") @ExcludeMissing fun _taxDate(): JsonField<LocalDate> = taxDate
+
         @JsonAnySetter
         private fun putAdditionalProperty(key: String, value: JsonValue) {
             additionalProperties.put(key, value)
@@ -2265,6 +2287,7 @@ private constructor(
             private var total: JsonField<String>? = null
             private var voidedAt: JsonField<OffsetDateTime>? = null
             private var willAutoIssue: JsonField<Boolean>? = null
+            private var taxDate: JsonField<LocalDate> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
             internal fun from(invoice: Invoice) = apply {
@@ -2307,6 +2330,7 @@ private constructor(
                 total = invoice.total
                 voidedAt = invoice.voidedAt
                 willAutoIssue = invoice.willAutoIssue
+                taxDate = invoice.taxDate
                 additionalProperties = invoice.additionalProperties.toMutableMap()
             }
 
@@ -3099,6 +3123,21 @@ private constructor(
                 this.willAutoIssue = willAutoIssue
             }
 
+            /**
+             * The date tax is calculated as of, when it differs from the invoice date. `null` means
+             * the invoice date.
+             */
+            fun taxDate(taxDate: LocalDate?) = taxDate(JsonField.ofNullable(taxDate))
+
+            /**
+             * Sets [Builder.taxDate] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.taxDate] with a well-typed [LocalDate] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun taxDate(taxDate: JsonField<LocalDate>) = apply { this.taxDate = taxDate }
+
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
                 putAllAdditionalProperties(additionalProperties)
@@ -3209,6 +3248,7 @@ private constructor(
                     checkRequired("total", total),
                     checkRequired("voidedAt", voidedAt),
                     checkRequired("willAutoIssue", willAutoIssue),
+                    taxDate,
                     additionalProperties.toMutableMap(),
                 )
         }
@@ -3267,6 +3307,7 @@ private constructor(
             total()
             voidedAt()
             willAutoIssue()
+            taxDate()
             validated = true
         }
 
@@ -3322,7 +3363,8 @@ private constructor(
                 (if (syncFailedAt.asKnown() == null) 0 else 1) +
                 (if (total.asKnown() == null) 0 else 1) +
                 (if (voidedAt.asKnown() == null) 0 else 1) +
-                (if (willAutoIssue.asKnown() == null) 0 else 1)
+                (if (willAutoIssue.asKnown() == null) 0 else 1) +
+                (if (taxDate.asKnown() == null) 0 else 1)
 
         class AutoCollection
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -6066,6 +6108,7 @@ private constructor(
                 total == other.total &&
                 voidedAt == other.voidedAt &&
                 willAutoIssue == other.willAutoIssue &&
+                taxDate == other.taxDate &&
                 additionalProperties == other.additionalProperties
         }
 
@@ -6109,6 +6152,7 @@ private constructor(
                 total,
                 voidedAt,
                 willAutoIssue,
+                taxDate,
                 additionalProperties,
             )
         }
@@ -6116,7 +6160,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Invoice{id=$id, amountDue=$amountDue, autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, createdAt=$createdAt, creditNotes=$creditNotes, currency=$currency, customer=$customer, customerBalanceTransactions=$customerBalanceTransactions, customerTaxId=$customerTaxId, customerTaxIds=$customerTaxIds, dueDate=$dueDate, eligibleToIssueAt=$eligibleToIssueAt, hostedInvoiceUrl=$hostedInvoiceUrl, invoiceDate=$invoiceDate, invoiceNumber=$invoiceNumber, invoicePdf=$invoicePdf, invoiceSource=$invoiceSource, issueFailedAt=$issueFailedAt, issuedAt=$issuedAt, memo=$memo, metadata=$metadata, paidAt=$paidAt, paymentAttempts=$paymentAttempts, paymentFailedAt=$paymentFailedAt, paymentReceivedAt=$paymentReceivedAt, paymentStartedAt=$paymentStartedAt, scheduledIssueAt=$scheduledIssueAt, servicePeriodEnd=$servicePeriodEnd, servicePeriodStart=$servicePeriodStart, shippingAddress=$shippingAddress, status=$status, subscription=$subscription, syncFailedAt=$syncFailedAt, total=$total, voidedAt=$voidedAt, willAutoIssue=$willAutoIssue, additionalProperties=$additionalProperties}"
+            "Invoice{id=$id, amountDue=$amountDue, autoCollection=$autoCollection, billingAddress=$billingAddress, billingEntityId=$billingEntityId, createdAt=$createdAt, creditNotes=$creditNotes, currency=$currency, customer=$customer, customerBalanceTransactions=$customerBalanceTransactions, customerTaxId=$customerTaxId, customerTaxIds=$customerTaxIds, dueDate=$dueDate, eligibleToIssueAt=$eligibleToIssueAt, hostedInvoiceUrl=$hostedInvoiceUrl, invoiceDate=$invoiceDate, invoiceNumber=$invoiceNumber, invoicePdf=$invoicePdf, invoiceSource=$invoiceSource, issueFailedAt=$issueFailedAt, issuedAt=$issuedAt, memo=$memo, metadata=$metadata, paidAt=$paidAt, paymentAttempts=$paymentAttempts, paymentFailedAt=$paymentFailedAt, paymentReceivedAt=$paymentReceivedAt, paymentStartedAt=$paymentStartedAt, scheduledIssueAt=$scheduledIssueAt, servicePeriodEnd=$servicePeriodEnd, servicePeriodStart=$servicePeriodStart, shippingAddress=$shippingAddress, status=$status, subscription=$subscription, syncFailedAt=$syncFailedAt, total=$total, voidedAt=$voidedAt, willAutoIssue=$willAutoIssue, taxDate=$taxDate, additionalProperties=$additionalProperties}"
     }
 
     /** The serialization style this payload was rendered in, as configured on the endpoint. */

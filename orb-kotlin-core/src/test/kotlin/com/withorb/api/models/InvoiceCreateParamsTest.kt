@@ -61,6 +61,7 @@ internal class InvoiceCreateParamsTest {
                     .build()
             )
             .netTerms(0L)
+            .taxDate(LocalDate.parse("2026-12-01"))
             .willAutoIssue(false)
             .build()
     }
@@ -117,6 +118,7 @@ internal class InvoiceCreateParamsTest {
                         .build()
                 )
                 .netTerms(0L)
+                .taxDate(LocalDate.parse("2026-12-01"))
                 .willAutoIssue(false)
                 .build()
 
@@ -176,6 +178,7 @@ internal class InvoiceCreateParamsTest {
                     .build()
             )
         assertThat(body.netTerms()).isEqualTo(0L)
+        assertThat(body.taxDate()).isEqualTo(LocalDate.parse("2026-12-01"))
         assertThat(body.willAutoIssue()).isEqualTo(false)
     }
 

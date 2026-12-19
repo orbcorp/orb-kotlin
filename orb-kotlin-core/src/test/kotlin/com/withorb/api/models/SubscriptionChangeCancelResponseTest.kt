@@ -5,6 +5,7 @@ package com.withorb.api.models
 import com.fasterxml.jackson.module.kotlin.jacksonTypeRef
 import com.withorb.api.core.JsonValue
 import com.withorb.api.core.jsonMapper
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -180,6 +181,34 @@ internal class SubscriptionChangeCancelResponseTest {
                                             Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                         )
                                         .providerType("provider_type")
+                                        .build()
+                                )
+                                .invoicingProviderConfiguration(
+                                    Customer.InvoicingProviderConfiguration.builder()
+                                        .addInvoicingProvider(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .builder()
+                                                .providerType(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .ProviderType
+                                                        .STRIPE
+                                                )
+                                                .addCustomField(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .CustomField
+                                                        .builder()
+                                                        .name("x")
+                                                        .value("x")
+                                                        .build()
+                                                )
+                                                .footer("x")
+                                                .addPaymentMethodType("string")
+                                                .renderingTemplate("x")
+                                                .build()
+                                        )
                                         .build()
                                 )
                                 .paymentConfiguration(
@@ -1476,6 +1505,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                         .total("8.00")
                                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                         .willAutoIssue(true)
+                                        .taxDate(LocalDate.parse("2026-12-01"))
                                         .build()
                                 )
                                 .addVoidedCreditNote(
@@ -2112,6 +2142,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                         .total("8.00")
                                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                         .willAutoIssue(true)
+                                        .taxDate(LocalDate.parse("2026-12-01"))
                                         .build()
                                 )
                                 .build()
@@ -2286,6 +2317,33 @@ internal class SubscriptionChangeCancelResponseTest {
                                         Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                     )
                                     .providerType("provider_type")
+                                    .build()
+                            )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
                                     .build()
                             )
                             .paymentConfiguration(
@@ -3501,6 +3559,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                     .total("8.00")
                                     .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .willAutoIssue(true)
+                                    .taxDate(LocalDate.parse("2026-12-01"))
                                     .build()
                             )
                             .addVoidedCreditNote(
@@ -4094,6 +4153,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                     .total("8.00")
                                     .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .willAutoIssue(true)
+                                    .taxDate(LocalDate.parse("2026-12-01"))
                                     .build()
                             )
                             .build()
@@ -4282,6 +4342,34 @@ internal class SubscriptionChangeCancelResponseTest {
                                             Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                         )
                                         .providerType("provider_type")
+                                        .build()
+                                )
+                                .invoicingProviderConfiguration(
+                                    Customer.InvoicingProviderConfiguration.builder()
+                                        .addInvoicingProvider(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .builder()
+                                                .providerType(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .ProviderType
+                                                        .STRIPE
+                                                )
+                                                .addCustomField(
+                                                    Customer.InvoicingProviderConfiguration
+                                                        .InvoicingProvider
+                                                        .CustomField
+                                                        .builder()
+                                                        .name("x")
+                                                        .value("x")
+                                                        .build()
+                                                )
+                                                .footer("x")
+                                                .addPaymentMethodType("string")
+                                                .renderingTemplate("x")
+                                                .build()
+                                        )
                                         .build()
                                 )
                                 .paymentConfiguration(
@@ -5578,6 +5666,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                         .total("8.00")
                                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                         .willAutoIssue(true)
+                                        .taxDate(LocalDate.parse("2026-12-01"))
                                         .build()
                                 )
                                 .addVoidedCreditNote(
@@ -6214,6 +6303,7 @@ internal class SubscriptionChangeCancelResponseTest {
                                         .total("8.00")
                                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                         .willAutoIssue(true)
+                                        .taxDate(LocalDate.parse("2026-12-01"))
                                         .build()
                                 )
                                 .build()

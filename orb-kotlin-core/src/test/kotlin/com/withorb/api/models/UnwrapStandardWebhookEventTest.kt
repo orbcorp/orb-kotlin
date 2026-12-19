@@ -2786,6 +2786,33 @@ internal class UnwrapStandardWebhookEventTest {
                                 .providerType("provider_type")
                                 .build()
                         )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
+                                .build()
+                        )
                         .paymentConfiguration(
                             Customer.PaymentConfiguration.builder()
                                 .addPaymentProvider(
@@ -3044,6 +3071,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -3221,6 +3275,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -3482,6 +3563,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -3636,6 +3744,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -3898,6 +4033,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -4079,6 +4241,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -4304,6 +4493,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -4449,6 +4665,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -4808,6 +5051,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -5087,6 +5357,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -5445,6 +5742,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -5725,6 +6049,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -6085,6 +6436,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -6372,6 +6750,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                 )
                                 .providerType("provider_type")
+                                .build()
+                        )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
                                 .build()
                         )
                         .paymentConfiguration(
@@ -6727,6 +7132,33 @@ internal class UnwrapStandardWebhookEventTest {
                                     .providerType("provider_type")
                                     .build()
                             )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
+                                    .build()
+                            )
                             .paymentConfiguration(
                                 Customer.PaymentConfiguration.builder()
                                     .addPaymentProvider(
@@ -7007,6 +7439,33 @@ internal class UnwrapStandardWebhookEventTest {
                                 .providerType("provider_type")
                                 .build()
                         )
+                        .invoicingProviderConfiguration(
+                            Customer.InvoicingProviderConfiguration.builder()
+                                .addInvoicingProvider(
+                                    Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                        .builder()
+                                        .providerType(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .ProviderType
+                                                .STRIPE
+                                        )
+                                        .addCustomField(
+                                            Customer.InvoicingProviderConfiguration
+                                                .InvoicingProvider
+                                                .CustomField
+                                                .builder()
+                                                .name("x")
+                                                .value("x")
+                                                .build()
+                                        )
+                                        .footer("x")
+                                        .addPaymentMethodType("string")
+                                        .renderingTemplate("x")
+                                        .build()
+                                )
+                                .build()
+                        )
                         .paymentConfiguration(
                             Customer.PaymentConfiguration.builder()
                                 .addPaymentProvider(
@@ -7285,6 +7744,33 @@ internal class UnwrapStandardWebhookEventTest {
                                         Customer.DefaultPaymentMethod.PaymentMethodType.CARD
                                     )
                                     .providerType("provider_type")
+                                    .build()
+                            )
+                            .invoicingProviderConfiguration(
+                                Customer.InvoicingProviderConfiguration.builder()
+                                    .addInvoicingProvider(
+                                        Customer.InvoicingProviderConfiguration.InvoicingProvider
+                                            .builder()
+                                            .providerType(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .ProviderType
+                                                    .STRIPE
+                                            )
+                                            .addCustomField(
+                                                Customer.InvoicingProviderConfiguration
+                                                    .InvoicingProvider
+                                                    .CustomField
+                                                    .builder()
+                                                    .name("x")
+                                                    .value("x")
+                                                    .build()
+                                            )
+                                            .footer("x")
+                                            .addPaymentMethodType("string")
+                                            .renderingTemplate("x")
+                                            .build()
+                                    )
                                     .build()
                             )
                             .paymentConfiguration(
@@ -8150,6 +8636,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceAccountingSyncFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -8439,6 +8926,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -8648,6 +9136,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(
@@ -8943,6 +9432,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -9486,6 +9976,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(
@@ -9782,6 +10273,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -9995,6 +10487,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceDunningScheduleEndedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -10286,6 +10779,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -10498,6 +10992,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceDunningScheduleResetStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -10786,6 +11281,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -11001,6 +11497,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(
@@ -11291,6 +11788,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -11480,6 +11978,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceEditedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -12049,6 +12548,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceEditedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -12573,6 +13073,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceIssueFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -12826,6 +13327,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceIssueFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -12995,6 +13497,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceIssuedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -13242,6 +13745,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceIssuedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -13415,6 +13919,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceIssuedSummaryStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -13670,6 +14175,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceIssuedSummaryStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -13848,6 +14354,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceManuallyMarkedAsPaidStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -14115,6 +14622,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -14300,6 +14808,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceManuallyMarkedAsVoidStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -14561,6 +15070,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -14735,6 +15245,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoicePaymentFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -14992,6 +15503,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoicePaymentFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -15169,6 +15681,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoicePaymentProcessingStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -15428,6 +15941,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -15607,6 +16121,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoicePaymentSucceededStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -15868,6 +16383,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoicePaymentSucceededStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -16042,6 +16558,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceSyncFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -16295,6 +16812,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceSyncFailedStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -16469,6 +16987,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceSyncSucceededStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -16725,6 +17244,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceSyncSucceededStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -16899,6 +17419,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(InvoiceUndoMarkAsPaidStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -17150,6 +17671,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(InvoiceUndoMarkAsPaidStandardWebhookEvent.PayloadStyle.EXPANDED)
@@ -19976,6 +20498,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(
@@ -20272,6 +20795,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(
@@ -20485,6 +21009,7 @@ internal class UnwrapStandardWebhookEventTest {
                         .total("8.00")
                         .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .willAutoIssue(true)
+                        .taxDate(LocalDate.parse("2026-12-01"))
                         .build()
                 )
                 .payloadStyle(
@@ -20784,6 +21309,7 @@ internal class UnwrapStandardWebhookEventTest {
                             .total("8.00")
                             .voidedAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .willAutoIssue(true)
+                            .taxDate(LocalDate.parse("2026-12-01"))
                             .build()
                     )
                     .payloadStyle(

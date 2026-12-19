@@ -84,6 +84,7 @@ internal class InvoiceServiceAsyncTest {
                             .build()
                     )
                     .netTerms(0L)
+                    .taxDate(LocalDate.parse("2026-12-01"))
                     .willAutoIssue(false)
                     .build()
             )
@@ -113,6 +114,7 @@ internal class InvoiceServiceAsyncTest {
                             .build()
                     )
                     .netTerms(0L)
+                    .taxDate(LocalDate.parse("2026-12-01"))
                     .build()
             )
 
