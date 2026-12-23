@@ -1111,6 +1111,23 @@ private constructor(
             body.stripeTaxConfiguration(taxExempt)
         }
 
+        /** Alias for calling [taxConfiguration] with `TaxConfiguration.ofTaxwire(taxwire)`. */
+        fun taxConfiguration(taxwire: TaxConfiguration.Taxwire) = apply {
+            body.taxConfiguration(taxwire)
+        }
+
+        /**
+         * Alias for calling [taxConfiguration] with the following:
+         * ```kotlin
+         * TaxConfiguration.Taxwire.builder()
+         *     .taxExempt(taxExempt)
+         *     .build()
+         * ```
+         */
+        fun taxwireTaxConfiguration(taxExempt: Boolean) = apply {
+            body.taxwireTaxConfiguration(taxExempt)
+        }
+
         /**
          * Tax IDs are commonly required to be displayed on customer invoices, which are added to
          * the headers of invoices.
@@ -2703,6 +2720,21 @@ private constructor(
              */
             fun stripeTaxConfiguration(taxExempt: Boolean) =
                 taxConfiguration(TaxConfiguration.Stripe.builder().taxExempt(taxExempt).build())
+
+            /** Alias for calling [taxConfiguration] with `TaxConfiguration.ofTaxwire(taxwire)`. */
+            fun taxConfiguration(taxwire: TaxConfiguration.Taxwire) =
+                taxConfiguration(TaxConfiguration.ofTaxwire(taxwire))
+
+            /**
+             * Alias for calling [taxConfiguration] with the following:
+             * ```kotlin
+             * TaxConfiguration.Taxwire.builder()
+             *     .taxExempt(taxExempt)
+             *     .build()
+             * ```
+             */
+            fun taxwireTaxConfiguration(taxExempt: Boolean) =
+                taxConfiguration(TaxConfiguration.Taxwire.builder().taxExempt(taxExempt).build())
 
             /**
              * Tax IDs are commonly required to be displayed on customer invoices, which are added
@@ -4974,6 +5006,7 @@ private constructor(
         private val numeral: Numeral? = null,
         private val anrok: Anrok? = null,
         private val stripe: Stripe? = null,
+        private val taxwire: Taxwire? = null,
         private val _json: JsonValue? = null,
     ) {
 
@@ -4989,6 +5022,8 @@ private constructor(
 
         fun stripe(): Stripe? = stripe
 
+        fun taxwire(): Taxwire? = taxwire
+
         fun isAvalara(): Boolean = avalara != null
 
         fun isTaxjar(): Boolean = taxjar != null
@@ -5001,6 +5036,8 @@ private constructor(
 
         fun isStripe(): Boolean = stripe != null
 
+        fun isTaxwire(): Boolean = taxwire != null
+
         fun asAvalara(): NewAvalaraTaxConfiguration = avalara.getOrThrow("avalara")
 
         fun asTaxjar(): NewTaxJarConfiguration = taxjar.getOrThrow("taxjar")
@@ -5012,6 +5049,8 @@ private constructor(
         fun asAnrok(): Anrok = anrok.getOrThrow("anrok")
 
         fun asStripe(): Stripe = stripe.getOrThrow("stripe")
+
+        fun asTaxwire(): Taxwire = taxwire.getOrThrow("taxwire")
 
         fun _json(): JsonValue? = _json
 
@@ -5047,6 +5086,7 @@ private constructor(
                 numeral != null -> visitor.visitNumeral(numeral)
                 anrok != null -> visitor.visitAnrok(anrok)
                 stripe != null -> visitor.visitStripe(stripe)
+                taxwire != null -> visitor.visitTaxwire(taxwire)
                 else -> visitor.unknown(_json)
             }
 
@@ -5091,6 +5131,10 @@ private constructor(
                     override fun visitStripe(stripe: Stripe) {
                         stripe.validate()
                     }
+
+                    override fun visitTaxwire(taxwire: Taxwire) {
+                        taxwire.validate()
+                    }
                 }
             )
             validated = true
@@ -5126,6 +5170,8 @@ private constructor(
 
                     override fun visitStripe(stripe: Stripe) = stripe.validity()
 
+                    override fun visitTaxwire(taxwire: Taxwire) = taxwire.validity()
+
                     override fun unknown(json: JsonValue?) = 0
                 }
             )
@@ -5141,10 +5187,12 @@ private constructor(
                 sphere == other.sphere &&
                 numeral == other.numeral &&
                 anrok == other.anrok &&
-                stripe == other.stripe
+                stripe == other.stripe &&
+                taxwire == other.taxwire
         }
 
-        override fun hashCode(): Int = Objects.hash(avalara, taxjar, sphere, numeral, anrok, stripe)
+        override fun hashCode(): Int =
+            Objects.hash(avalara, taxjar, sphere, numeral, anrok, stripe, taxwire)
 
         override fun toString(): String =
             when {
@@ -5154,6 +5202,7 @@ private constructor(
                 numeral != null -> "TaxConfiguration{numeral=$numeral}"
                 anrok != null -> "TaxConfiguration{anrok=$anrok}"
                 stripe != null -> "TaxConfiguration{stripe=$stripe}"
+                taxwire != null -> "TaxConfiguration{taxwire=$taxwire}"
                 _json != null -> "TaxConfiguration{_unknown=$_json}"
                 else -> throw IllegalStateException("Invalid TaxConfiguration")
             }
@@ -5171,6 +5220,8 @@ private constructor(
             fun ofAnrok(anrok: Anrok) = TaxConfiguration(anrok = anrok)
 
             fun ofStripe(stripe: Stripe) = TaxConfiguration(stripe = stripe)
+
+            fun ofTaxwire(taxwire: Taxwire) = TaxConfiguration(taxwire = taxwire)
         }
 
         /**
@@ -5190,6 +5241,8 @@ private constructor(
             fun visitAnrok(anrok: Anrok): T
 
             fun visitStripe(stripe: Stripe): T
+
+            fun visitTaxwire(taxwire: Taxwire): T
 
             /**
              * Maps an unknown variant of [TaxConfiguration] to a value of type [T].
@@ -5243,6 +5296,11 @@ private constructor(
                             TaxConfiguration(stripe = it, _json = json)
                         } ?: TaxConfiguration(_json = json)
                     }
+                    "taxwire" -> {
+                        return tryDeserialize(node, jacksonTypeRef<Taxwire>())?.let {
+                            TaxConfiguration(taxwire = it, _json = json)
+                        } ?: TaxConfiguration(_json = json)
+                    }
                 }
 
                 return TaxConfiguration(_json = json)
@@ -5263,6 +5321,7 @@ private constructor(
                     value.numeral != null -> generator.writeObject(value.numeral)
                     value.anrok != null -> generator.writeObject(value.anrok)
                     value.stripe != null -> generator.writeObject(value.stripe)
+                    value.taxwire != null -> generator.writeObject(value.taxwire)
                     value._json != null -> generator.writeObject(value._json)
                     else -> throw IllegalStateException("Invalid TaxConfiguration")
                 }
@@ -6089,6 +6148,280 @@ private constructor(
 
             override fun toString() =
                 "Stripe{taxExempt=$taxExempt, taxProvider=$taxProvider, automaticTaxEnabled=$automaticTaxEnabled, additionalProperties=$additionalProperties}"
+        }
+
+        class Taxwire
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val taxExempt: JsonField<Boolean>,
+            private val taxProvider: JsonValue,
+            private val automaticTaxEnabled: JsonField<Boolean>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("tax_exempt")
+                @ExcludeMissing
+                taxExempt: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("tax_provider")
+                @ExcludeMissing
+                taxProvider: JsonValue = JsonMissing.of(),
+                @JsonProperty("automatic_tax_enabled")
+                @ExcludeMissing
+                automaticTaxEnabled: JsonField<Boolean> = JsonMissing.of(),
+            ) : this(taxExempt, taxProvider, automaticTaxEnabled, mutableMapOf())
+
+            /**
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type or is
+             *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+             *   value).
+             */
+            fun taxExempt(): Boolean = taxExempt.getRequired("tax_exempt")
+
+            /**
+             * Expected to always return the following:
+             * ```kotlin
+             * JsonValue.from("taxwire")
+             * ```
+             *
+             * However, this method can be useful for debugging and logging (e.g. if the server
+             * responded with an unexpected value).
+             */
+            @JsonProperty("tax_provider")
+            @ExcludeMissing
+            fun _taxProvider(): JsonValue = taxProvider
+
+            /**
+             * Whether to automatically calculate tax for this customer. When null, inherits from
+             * account-level setting. When true or false, overrides the account setting.
+             *
+             * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the
+             *   server responded with an unexpected value).
+             */
+            fun automaticTaxEnabled(): Boolean? =
+                automaticTaxEnabled.getNullable("automatic_tax_enabled")
+
+            /**
+             * Returns the raw JSON value of [taxExempt].
+             *
+             * Unlike [taxExempt], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("tax_exempt")
+            @ExcludeMissing
+            fun _taxExempt(): JsonField<Boolean> = taxExempt
+
+            /**
+             * Returns the raw JSON value of [automaticTaxEnabled].
+             *
+             * Unlike [automaticTaxEnabled], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("automatic_tax_enabled")
+            @ExcludeMissing
+            fun _automaticTaxEnabled(): JsonField<Boolean> = automaticTaxEnabled
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [Taxwire].
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .taxExempt()
+                 * ```
+                 */
+                fun builder() = Builder()
+            }
+
+            /** A builder for [Taxwire]. */
+            class Builder internal constructor() {
+
+                private var taxExempt: JsonField<Boolean>? = null
+                private var taxProvider: JsonValue = JsonValue.from("taxwire")
+                private var automaticTaxEnabled: JsonField<Boolean> = JsonMissing.of()
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                internal fun from(taxwire: Taxwire) = apply {
+                    taxExempt = taxwire.taxExempt
+                    taxProvider = taxwire.taxProvider
+                    automaticTaxEnabled = taxwire.automaticTaxEnabled
+                    additionalProperties = taxwire.additionalProperties.toMutableMap()
+                }
+
+                fun taxExempt(taxExempt: Boolean) = taxExempt(JsonField.of(taxExempt))
+
+                /**
+                 * Sets [Builder.taxExempt] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.taxExempt] with a well-typed [Boolean] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun taxExempt(taxExempt: JsonField<Boolean>) = apply { this.taxExempt = taxExempt }
+
+                /**
+                 * Sets the field to an arbitrary JSON value.
+                 *
+                 * It is usually unnecessary to call this method because the field defaults to the
+                 * following:
+                 * ```kotlin
+                 * JsonValue.from("taxwire")
+                 * ```
+                 *
+                 * This method is primarily for setting the field to an undocumented or not yet
+                 * supported value.
+                 */
+                fun taxProvider(taxProvider: JsonValue) = apply { this.taxProvider = taxProvider }
+
+                /**
+                 * Whether to automatically calculate tax for this customer. When null, inherits
+                 * from account-level setting. When true or false, overrides the account setting.
+                 */
+                fun automaticTaxEnabled(automaticTaxEnabled: Boolean?) =
+                    automaticTaxEnabled(JsonField.ofNullable(automaticTaxEnabled))
+
+                /**
+                 * Alias for [Builder.automaticTaxEnabled].
+                 *
+                 * This unboxed primitive overload exists for backwards compatibility.
+                 */
+                fun automaticTaxEnabled(automaticTaxEnabled: Boolean) =
+                    automaticTaxEnabled(automaticTaxEnabled as Boolean?)
+
+                /**
+                 * Sets [Builder.automaticTaxEnabled] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.automaticTaxEnabled] with a well-typed [Boolean]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun automaticTaxEnabled(automaticTaxEnabled: JsonField<Boolean>) = apply {
+                    this.automaticTaxEnabled = automaticTaxEnabled
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [Taxwire].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```kotlin
+                 * .taxExempt()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): Taxwire =
+                    Taxwire(
+                        checkRequired("taxExempt", taxExempt),
+                        taxProvider,
+                        automaticTaxEnabled,
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws OrbInvalidDataException if any value type in this object doesn't match its
+             *   expected type.
+             */
+            fun validate(): Taxwire = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                taxExempt()
+                _taxProvider().let {
+                    if (it != JsonValue.from("taxwire")) {
+                        throw OrbInvalidDataException("'taxProvider' is invalid, received $it")
+                    }
+                }
+                automaticTaxEnabled()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: OrbInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            internal fun validity(): Int =
+                (if (taxExempt.asKnown() == null) 0 else 1) +
+                    taxProvider.let { if (it == JsonValue.from("taxwire")) 1 else 0 } +
+                    (if (automaticTaxEnabled.asKnown() == null) 0 else 1)
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is Taxwire &&
+                    taxExempt == other.taxExempt &&
+                    taxProvider == other.taxProvider &&
+                    automaticTaxEnabled == other.automaticTaxEnabled &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy {
+                Objects.hash(taxExempt, taxProvider, automaticTaxEnabled, additionalProperties)
+            }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "Taxwire{taxExempt=$taxExempt, taxProvider=$taxProvider, automaticTaxEnabled=$automaticTaxEnabled, additionalProperties=$additionalProperties}"
         }
     }
 

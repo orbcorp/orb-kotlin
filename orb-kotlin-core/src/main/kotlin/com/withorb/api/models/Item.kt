@@ -632,6 +632,8 @@ private constructor(
 
                 val STRIPE_TAX = of("stripe_tax")
 
+                val TAXWIRE = of("taxwire")
+
                 fun of(value: String) = ExternalConnectionName(JsonField.of(value))
             }
 
@@ -646,6 +648,7 @@ private constructor(
                 ANROK,
                 NUMERAL,
                 STRIPE_TAX,
+                TAXWIRE,
             }
 
             /**
@@ -669,6 +672,7 @@ private constructor(
                 ANROK,
                 NUMERAL,
                 STRIPE_TAX,
+                TAXWIRE,
                 /**
                  * An enum member indicating that [ExternalConnectionName] was instantiated with an
                  * unknown value.
@@ -694,6 +698,7 @@ private constructor(
                     ANROK -> Value.ANROK
                     NUMERAL -> Value.NUMERAL
                     STRIPE_TAX -> Value.STRIPE_TAX
+                    TAXWIRE -> Value.TAXWIRE
                     else -> Value._UNKNOWN
                 }
 
@@ -717,6 +722,7 @@ private constructor(
                     ANROK -> Known.ANROK
                     NUMERAL -> Known.NUMERAL
                     STRIPE_TAX -> Known.STRIPE_TAX
+                    TAXWIRE -> Known.TAXWIRE
                     else -> throw OrbInvalidDataException("Unknown ExternalConnectionName: $value")
                 }
 
