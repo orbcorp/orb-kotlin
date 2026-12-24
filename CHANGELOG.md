@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.72.0](https://github.com/orbcorp/orb-kotlin/compare/v1.71.0...v1.72.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([c05fd4c](https://github.com/orbcorp/orb-kotlin/commit/c05fd4c96096007548df935f927a92b51037dde9))
+* **api:** api update ([ff46785](https://github.com/orbcorp/orb-kotlin/commit/ff46785db635400f70984e86dded9849fcc68b04))
+* **api:** api update ([b611cde](https://github.com/orbcorp/orb-kotlin/commit/b611cdeb9022138c0c90abc4bd074f6049c60581))
+
 ## [1.71.0](https://github.com/orbcorp/orb-kotlin/compare/v1.70.1...v1.71.0) (2026-12-20)
 
 
