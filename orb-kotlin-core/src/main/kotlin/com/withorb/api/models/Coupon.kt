@@ -37,6 +37,7 @@ class Coupon
 private constructor(
     private val id: JsonField<String>,
     private val archivedAt: JsonField<OffsetDateTime>,
+    private val currency: JsonField<String>,
     private val discount: JsonField<Discount>,
     private val durationInMonths: JsonField<Long>,
     private val maxRedemptions: JsonField<Long>,
@@ -51,6 +52,7 @@ private constructor(
         @JsonProperty("archived_at")
         @ExcludeMissing
         archivedAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+        @JsonProperty("currency") @ExcludeMissing currency: JsonField<String> = JsonMissing.of(),
         @JsonProperty("discount") @ExcludeMissing discount: JsonField<Discount> = JsonMissing.of(),
         @JsonProperty("duration_in_months")
         @ExcludeMissing
@@ -67,6 +69,7 @@ private constructor(
     ) : this(
         id,
         archivedAt,
+        currency,
         discount,
         durationInMonths,
         maxRedemptions,
@@ -91,6 +94,15 @@ private constructor(
      *   responded with an unexpected value).
      */
     fun archivedAt(): OffsetDateTime? = archivedAt.getNullable("archived_at")
+
+    /**
+     * The currency or custom pricing unit of an amount discount coupon. The coupon can only be
+     * redeemed on subscriptions invoiced in it. `null` for percentage discount coupons.
+     *
+     * @throws OrbInvalidDataException if the JSON field has an unexpected type (e.g. if the server
+     *   responded with an unexpected value).
+     */
+    fun currency(): String? = currency.getNullable("currency")
 
     /**
      * @throws OrbInvalidDataException if the JSON field has an unexpected type or is unexpectedly
@@ -147,6 +159,13 @@ private constructor(
     @JsonProperty("archived_at")
     @ExcludeMissing
     fun _archivedAt(): JsonField<OffsetDateTime> = archivedAt
+
+    /**
+     * Returns the raw JSON value of [currency].
+     *
+     * Unlike [currency], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    @JsonProperty("currency") @ExcludeMissing fun _currency(): JsonField<String> = currency
 
     /**
      * Returns the raw JSON value of [discount].
@@ -213,6 +232,7 @@ private constructor(
          * ```kotlin
          * .id()
          * .archivedAt()
+         * .currency()
          * .discount()
          * .durationInMonths()
          * .maxRedemptions()
@@ -228,6 +248,7 @@ private constructor(
 
         private var id: JsonField<String>? = null
         private var archivedAt: JsonField<OffsetDateTime>? = null
+        private var currency: JsonField<String>? = null
         private var discount: JsonField<Discount>? = null
         private var durationInMonths: JsonField<Long>? = null
         private var maxRedemptions: JsonField<Long>? = null
@@ -238,6 +259,7 @@ private constructor(
         internal fun from(coupon: Coupon) = apply {
             id = coupon.id
             archivedAt = coupon.archivedAt
+            currency = coupon.currency
             discount = coupon.discount
             durationInMonths = coupon.durationInMonths
             maxRedemptions = coupon.maxRedemptions
@@ -273,6 +295,20 @@ private constructor(
         fun archivedAt(archivedAt: JsonField<OffsetDateTime>) = apply {
             this.archivedAt = archivedAt
         }
+
+        /**
+         * The currency or custom pricing unit of an amount discount coupon. The coupon can only be
+         * redeemed on subscriptions invoiced in it. `null` for percentage discount coupons.
+         */
+        fun currency(currency: String?) = currency(JsonField.ofNullable(currency))
+
+        /**
+         * Sets [Builder.currency] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.currency] with a well-typed [String] value instead. This
+         * method is primarily for setting the field to an undocumented or not yet supported value.
+         */
+        fun currency(currency: JsonField<String>) = apply { this.currency = currency }
 
         fun discount(discount: Discount) = discount(JsonField.of(discount))
 
@@ -431,6 +467,7 @@ private constructor(
          * ```kotlin
          * .id()
          * .archivedAt()
+         * .currency()
          * .discount()
          * .durationInMonths()
          * .maxRedemptions()
@@ -444,6 +481,7 @@ private constructor(
             Coupon(
                 checkRequired("id", id),
                 checkRequired("archivedAt", archivedAt),
+                checkRequired("currency", currency),
                 checkRequired("discount", discount),
                 checkRequired("durationInMonths", durationInMonths),
                 checkRequired("maxRedemptions", maxRedemptions),
@@ -470,6 +508,7 @@ private constructor(
 
         id()
         archivedAt()
+        currency()
         discount().validate()
         durationInMonths()
         maxRedemptions()
@@ -494,6 +533,7 @@ private constructor(
     internal fun validity(): Int =
         (if (id.asKnown() == null) 0 else 1) +
             (if (archivedAt.asKnown() == null) 0 else 1) +
+            (if (currency.asKnown() == null) 0 else 1) +
             (discount.asKnown()?.validity() ?: 0) +
             (if (durationInMonths.asKnown() == null) 0 else 1) +
             (if (maxRedemptions.asKnown() == null) 0 else 1) +
@@ -707,6 +747,7 @@ private constructor(
         return other is Coupon &&
             id == other.id &&
             archivedAt == other.archivedAt &&
+            currency == other.currency &&
             discount == other.discount &&
             durationInMonths == other.durationInMonths &&
             maxRedemptions == other.maxRedemptions &&
@@ -719,6 +760,7 @@ private constructor(
         Objects.hash(
             id,
             archivedAt,
+            currency,
             discount,
             durationInMonths,
             maxRedemptions,
@@ -731,5 +773,5 @@ private constructor(
     override fun hashCode(): Int = hashCode
 
     override fun toString() =
-        "Coupon{id=$id, archivedAt=$archivedAt, discount=$discount, durationInMonths=$durationInMonths, maxRedemptions=$maxRedemptions, redemptionCode=$redemptionCode, timesRedeemed=$timesRedeemed, additionalProperties=$additionalProperties}"
+        "Coupon{id=$id, archivedAt=$archivedAt, currency=$currency, discount=$discount, durationInMonths=$durationInMonths, maxRedemptions=$maxRedemptions, redemptionCode=$redemptionCode, timesRedeemed=$timesRedeemed, additionalProperties=$additionalProperties}"
 }
