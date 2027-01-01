@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.73.0](https://github.com/orbcorp/orb-kotlin/compare/v1.72.0...v1.73.0) (2027-01-01)
+
+
+### Features
+
+* **api:** api update ([26e18dd](https://github.com/orbcorp/orb-kotlin/commit/26e18dd5b893d10d8bd03dd609c94154d73d1dfe))
+
 ## [1.72.0](https://github.com/orbcorp/orb-kotlin/compare/v1.71.0...v1.72.0) (2026-12-24)
 
 
